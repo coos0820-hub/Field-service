@@ -272,6 +272,7 @@ dialog::backdrop{background:rgba(15,20,30,.45)}
 .role.om{background:rgba(255,255,255,.08)}
 #roBar{position:sticky;top:0;z-index:49;background:#e8f1fb;border-bottom:1px solid #9cc0e6;padding:6px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
 #roBar.stale{background:#fdeeee;border-color:#e3a0a0}
+#histBar{position:sticky;top:0;z-index:48;background:#fff4dc;border-bottom:1px solid #e6c37a;padding:6px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
 #permBar{position:sticky;top:0;z-index:50;background:#fff4cc;border-bottom:1px solid #e8c84a;padding:8px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px}
 .eqt tr.eqsvc td{border-bottom:2px solid var(--line2);padding:2px 4px 10px;background:#fafbfc}
 .eqt tr.eqsvc .tog,.eqt tr.eqsvc .chk{align-items:center}
@@ -296,6 +297,7 @@ dialog::backdrop{background:rgba(15,20,30,.45)}
   <div class="sync"><button class="role om" id="onlyMine" style="display:none" title="只顯示我開的案件">☐ 只看我的</button><button class="role" id="btnRole">選擇身分</button><span class="dot" id="sdot"></span><span class="lbl" id="slbl">未連線</span><button class="hbtn" id="btnReload" title="重新讀取">↻</button></div>
 </header>
 <div id="roBar" style="display:none"></div>
+<div id="histBar" style="display:none"></div>
 <div id="permBar" style="display:none"><b>⚠ 還沒允許存取資料夾</b><span>目前顯示的是上次的暫存資料，送出或儲存會失敗。</span><button class="btn pri" id="permGo">允許存取</button><button class="btn" id="permPick">重新選擇資料夾</button></div>
 <main id="main"></main>
 <div id="tip"></div>
@@ -336,7 +338,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 <script>
 'use strict';
 /* ================= 常數 ================= */
-const APPVER='3.5.3（內部派工卡片第二行改深灰字）';
+const APPVER='3.6.0（跨年度：編號依當天年份、未結案案件不會消失）';
 const BUSCH_LOGO='data:image/png;base64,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';
 (function(){const put=()=>{const h=document.querySelector('header h1');if(h&&!h.querySelector('.hver'))h.insertAdjacentHTML('beforeend','<small class="hver" style="opacity:.65;margin-left:6px">v'+APPVER.replace(/（.*$/,'')+'</small>')};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()})();
 /* ===== 入口網站共用設定（中繼複製到本資料夾的 _共用設定.json）：人員、客戶、機種／型號 ===== */
@@ -463,6 +465,17 @@ async function readJSON(dir,name){const f=await (await dir.getFileHandle(name)).
 async function writeJSON(dir,name,obj){const fh=await dir.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(JSON.stringify(obj,null,1));await w.close();return (await fh.getFile()).lastModified}
 async function subDir(names,create){let d=H.root;for(const n of names)d=await d.getDirectoryHandle(n,{create:!!create});return d}
 const casesDir=(y,c)=>subDir(['cases',String(y)],c);
+/* v3.6 跨年度：編號年份一律取當天日期；載入今年全部＋往年未結案；可另選查看某一年全部（只影響這台電腦） */
+const curYear=()=>+today().slice(0,4);
+const yearOf=o=>{const m=String(o&&o.fsn||'').match(/^(?:FS|JB)(\d{4})/i);return +(o&&o.year)||(m?+m[1]:curYear())};
+const CLOSED_ST=['結案','取消','轉系統部門'];
+const isClosedRaw=r=>!!r&&(CLOSED_ST.includes(r.stage)||(!r.stage&&normType(r.type)==='此單作廢'));
+const histYear=()=>{const v=+ss.get('fsd2_hist');return v>0?v:0};
+async function caseYears(){const out=[];try{const cd=await subDir(['cases'],false);for await(const [n,h] of cd.entries())if(h.kind==='directory'&&/^\d{4}$/.test(n))out.push(+n)}catch(e){}return out.sort((a,b)=>a-b)}
+async function setHist(y){ss.set('fsd2_hist',+y||0);S.caseData={};S.caseMod={};S.pastSkip={};await loadAll();histBar();render()}
+function histBar(){const b=$('#histBar');if(!b)return;const y=histYear();if(!y){b.style.display='none';return}
+  b.style.display='flex';b.innerHTML=`<b>📅 正在查看 ${y} 年全部案件（歷史）</b><span>只影響這台電腦；新開的單仍編今年的號，但不會顯示在這個畫面。</span><button class="btn" id="histOff">回到目前</button>`;
+  $('#histOff').onclick=()=>setHist(0)}
 
 let loading=false;
 async function loadAll(quiet){
@@ -473,18 +486,27 @@ async function loadAll(quiet){
     try{const hf=await (await H.root.getFileHandle(SHARED_FILE)).getFile();if(hf.lastModified!==S.shMod){S.shared=JSON.parse((await hf.text()).replace(/^﻿/,''));S.shMod=hf.lastModified;S._shApplied=false}}
     catch(e){if(S.shared){S.shared=null;S.shMod=0;S.sharedOn=null}}
     if(S.shared&&!S._shApplied){applyShared(S.set,S.shared);S._shApplied=true}
-    const dir=await casesDir(S.set.year,true);
+    const cy=curYear(),hy=histYear();S.pastSkip=S.pastSkip||{};
+    const allY=await caseYears();S.years=allY;
     const seen=new Set();let changed=0;
-    for await(const [name,h] of dir.entries()){
-      if(h.kind!=='file'||!name.endsWith('.json'))continue;
-      const fsn=name.slice(0,-5);seen.add(fsn);
-      const f=await h.getFile();
-      if(S.caseMod[fsn]===f.lastModified&&S.caseData[fsn])continue;
-      try{S.caseData[fsn]=JSON.parse(await f.text());S.caseMod[fsn]=f.lastModified;changed++}catch(e){console.warn('壞檔',name)}
+    for(const y of allY){
+      if(hy&&y!==hy)continue;
+      const full=!!hy||y>=cy; // 今年（含之後）全部讀；往年只留未結案
+      let dir;try{dir=await casesDir(y,false)}catch(e){continue}
+      for await(const [name,h] of dir.entries()){
+        if(h.kind!=='file'||!name.endsWith('.json'))continue;
+        const fsn=name.slice(0,-5);
+        const f=await h.getFile();
+        if(!full&&S.pastSkip[fsn]===f.lastModified)continue; // 往年已結案、沒有變動，不重讀
+        if(S.caseMod[fsn]===f.lastModified&&S.caseData[fsn]){if(!full&&isClosedRaw(S.caseData[fsn])){S.pastSkip[fsn]=f.lastModified;continue}seen.add(fsn);continue}
+        let j;try{j=JSON.parse(await f.text())}catch(e){console.warn('壞檔',name);if(S.caseData[fsn])seen.add(fsn);continue}
+        if(!full&&(j.placeholder||isClosedRaw(j))){S.pastSkip[fsn]=f.lastModified;continue}
+        delete S.pastSkip[fsn];seen.add(fsn);S.caseData[fsn]=j;S.caseMod[fsn]=f.lastModified;changed++;
+      }
     }
     for(const k of Object.keys(S.caseData))if(!seen.has(k)){delete S.caseData[k];delete S.caseMod[k];changed++}
     await detectRO();await readRelayTime();if(S.ro)await loadRoDrafts();else processPinReturns();
-    S.mode='fs';build();cacheSave();render();roBar();if(!S.ro)autoCloseJobs();
+    S.mode='fs';build();if(!histYear())cacheSave();render();roBar();histBar();if(!S.ro)autoCloseJobs();
     setSync('ok','已讀取 '+new Date().toTimeString().slice(0,5));
     if(quiet&&changed)toast(`已更新 ${changed} 筆案件（其他人修改）`);
   }catch(e){console.error(e);setSync('err','讀取失敗');toast('讀取失敗：'+e.message);if(!S.set)render()}
@@ -501,7 +523,7 @@ function cacheLoad(){const c=ls.get(LS_CACHE);if(c&&c.set){S.set=normSettings(c.
 async function writeCase(obj,baseUpdatedAt){
   if(S.ro)throw new Error('這是內網唯讀複本，不能修改案件（完工報告請用「送出」回傳）');
   if(S.mode!=='fs'||!(await hasPerm(H.root,true)))throw new Error('尚未允許存取資料夾，請按上方黃色列「允許存取」後再試');
-  const dir=await casesDir(obj.year||S.set.year,true);
+  const dir=await casesDir(yearOf(obj),true);
   let cur=null;try{const f=await (await dir.getFileHandle(obj.fsn+'.json')).getFile();if(f.lastModified!==S.caseMod[obj.fsn])cur=JSON.parse(await f.text())}catch(e){}
   if(cur&&baseUpdatedAt!==undefined&&ts(cur.updatedAt)>ts(baseUpdatedAt)){S.caseData[obj.fsn]=cur;build();render();throw new Error('這筆案件剛被 '+(cur.updatedBy||'其他人')+' 修改過，已重新載入，請再操作一次')}
   S.caseMod[obj.fsn]=await writeJSON(dir,obj.fsn+'.json',obj);
@@ -1017,8 +1039,8 @@ function exportXlsx(L){
   L.forEach(c=>{const r=c.r;const row=[c.sales,c.no,c.fsn,c.seg,c.doc,c.order,c.issue,c.type,c.cust,c.addr,c.date,r.tStart||'',r.tEnd||'',r.note||'',c.stage,r.doneDate||'',c.staff.length||'',c.date?c.days:'',r.vehicle||'',r.price??'',r.dept||'',r.content||'',c.staff.join('、')];
     (r.items||[]).forEach(i=>row.push(i.model,i.qty));rows.push(row)});
   const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=hdr.map((h,i)=>({wch:[9,11,12,14,22].includes(i)?28:i===21?40:12}));
-  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,String(S.set.year));
-  XLSX.writeFile(wb,`Field_Service_${S.set.year}_${today()}.xlsx`);
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,String(histYear()||curYear()));
+  XLSX.writeFile(wb,`Field_Service_${histYear()||curYear()}_${today()}.xlsx`);
 }
 
 /* ================= 案件編輯 ================= */
@@ -1368,9 +1390,9 @@ function segLocked(sf){return !!custSeg(sf)}
 function segNote(sf,edit){if(edit)return 'FSN 已含 Segment，不可修改';if(segLocked(sf))return '依「設定 → 客戶」自動帶出；要改請到設定修改客戶資料';const c=S.set.customers.find(x=>x.name===(sf.cust||'').trim());return c?'此客戶尚未設定 Segment，選好後會存回客戶資料':(sf.cust?'新客戶：選好後會存回客戶資料':'')}
 function fsnStart(y){const m=S.set.fsnStart||{};const v=+m[String(y)];return v>0?v:(String(y)==='2026'?500:1)}
 async function allocFsn(sales,seg){
-  const y=S.set.year,dir=await casesDir(y,true);
-  // 每位業務各自編號：只看同一個業務代碼的單（不同電腦同時開單不會撞號）
-  const re=new RegExp('^FS\\d{4}'+String(sales).replace(/[^A-Za-z]/g,'')+'(\\d{4})-','i');
+  const y=curYear(),dir=await casesDir(y,true);
+  // 每位業務各自編號（只比對今年的單，往年未結案的案件不影響）：只看同一個業務代碼的單（不同電腦同時開單不會撞號）
+  const re=new RegExp('^FS'+y+String(sales).replace(/[^A-Za-z]/g,'')+'(\\d{4})-','i');
   for(let attempt=0;attempt<8;attempt++){
     const used=new Set();
     const st0=fsnStart(y);
@@ -1410,7 +1432,7 @@ async function submitSignal(){
     }else{
       const {fsn,no}=await allocFsn(sf.sales,sf.seg);
       const t=nowIso();
-      const obj=Object.assign({fsn,year:S.set.year,sales:sf.sales,no,seg:sf.seg,issue:today(),stage:'待安排',date:'',days:1,tStart:'',tEnd:'',staff:[],vehicle:'',dept:'業務',price:'',note:'',doneDate:'',src:'signal',createdAt:t,updatedAt:t,updatedBy:who(),signal:sig,report:null,log:[{t,by:who(),msg:'開立訊息單'}]},derived);
+      const obj=Object.assign({fsn,year:yearOf({fsn}),sales:sf.sales,no,seg:sf.seg,issue:today(),stage:'待安排',date:'',days:1,tStart:'',tEnd:'',staff:[],vehicle:'',dept:'業務',price:'',note:'',doneDate:'',src:'signal',createdAt:t,updatedAt:t,updatedBy:who(),signal:sig,report:null,log:[{t,by:who(),msg:'開立訊息單'}]},derived);
       await writeCase(obj);
       const diff=custDiff(sf);const upd=diff.length&&await askCustUpdate(diff)?diff:null;
       await upsertCustomer(sf,upd);
@@ -2064,9 +2086,9 @@ async function autoCloseJobs(){
   if(n){build();render()}
 }
 async function allocJob(){
-  const y=String(S.set.year||new Date().getFullYear());let mx=0;
+  const y=String(curYear());let mx=0;
   Object.keys(S.caseData).forEach(k=>{const m=k.match(/^JB(\d{4})-(\d{4})$/);if(m&&m[1]===y)mx=Math.max(mx,+m[2])});
-  const dir=await casesDir(S.set.year,true);
+  const dir=await casesDir(y,true);
   for(let n=mx+1;n<mx+100;n++){const id=`JB${y}-${String(n).padStart(4,'0')}`;let used=true;try{await dir.getFileHandle(id+'.json')}catch(e){used=false}if(!used)return id}
   throw new Error('無法配號');
 }
@@ -2129,7 +2151,7 @@ function jobDialog(fsn){
     dlg.close();
     if(r){saveCase(fsn,patch,`［${patch.job.cat}］${subject}：修改內部派工（${md(patch.date)} ${patch.staff.join('、')}）`);return}
     try{setSync('busy','建立中…');const id=await allocJob();const t0=nowIso();
-      const o=Object.assign({fsn:id,year:S.set.year,issue:today(),stage:'已排程',updatedAt:t0,updatedBy:who(),log:[{t:t0,by:who(),msg:`建立內部派工［${patch.job.cat}］${subject}（${md(patch.date)} ${patch.staff.join('、')}）`}]},patch);
+      const o=Object.assign({fsn:id,year:yearOf({fsn:id}),issue:today(),stage:'已排程',updatedAt:t0,updatedBy:who(),log:[{t:t0,by:who(),msg:`建立內部派工［${patch.job.cat}］${subject}（${md(patch.date)} ${patch.staff.join('、')}）`}]},patch);
       await writeCase(o);build();render();setSync('ok','已建立');toast(`已建立內部派工 ${id}`)}
     catch(er){console.error(er);setSync('err','建立失敗');toast('建立失敗：'+er.message)}
   };
@@ -2210,7 +2232,7 @@ async function submitRo(r,rp){
     for(const n of names){let f=null;if(dd){try{f=await (await dd.getFileHandle(n)).getFile()}catch(e){}}if(!f)continue; // 已在 SharePoint photos 裡的舊檔不用再傳
       const w=await (await od.getFileHandle(n,{create:true})).createWritable();await w.write(f);await w.close();files.push(n)}
     const rep=JSON.parse(JSON.stringify(rp));delete rep.sentItem;
-    await writeJSON(od,'item.json',{type:'report',fsn:r.fsn,year:r.year||S.set.year,base:r.updatedAt,by:who(),at:nowIso(),files,report:rep});
+    await writeJSON(od,'item.json',{type:'report',fsn:r.fsn,year:yearOf(r),base:r.updatedAt,by:who(),at:nowIso(),files,report:rep});
     await writeJSON(od,'_ready.json',{at:nowIso()}); // 最後寫：中繼看到這個檔才搬
     rp.sentItem=item;rp.sentAt=nowLocal();await saveRoDraft(true);
     clearTimeout(repTimer);setSync('ok','已送出');
@@ -2461,7 +2483,7 @@ async function renameCase(r,nf,nd){
   setSync('busy','搬移案件…');
   try{
     if(S.mode!=='fs'||!(await hasPerm(H.root,true)))throw new Error('尚未允許存取資料夾');
-    const dir=await casesDir(r.year||S.set.year,true);
+    const dir=await casesDir(yearOf(r),true);
     let exists=false;try{await dir.getFileHandle(nf+'.json');exists=true}catch(e){}
     if(exists)throw new Error(nf+' 已經存在（可能剛被其他人使用），請重新整理後再試');
     try{const cf=await (await dir.getFileHandle(old+'.json')).getFile();const cur=JSON.parse(await cf.text());if(ts(cur.updatedAt)>ts(r.updatedAt)){S.caseData[old]=cur;build();render();throw new Error('這筆案件剛被 '+(cur.updatedBy||'其他人')+' 修改過，已重新載入，請再操作一次')}}catch(e){if(/剛被/.test(e.message))throw e}
@@ -2856,7 +2878,7 @@ function renderSet(){
   const st=S.set,tab=S.stab;
   let body='';
   if(tab==='gen')body=`<div class="fgrid" style="max-width:760px">
-    <label>年度（案件資料夾 cases/年度）<input type="number" id="gYear" value="${st.year}"></label>
+    <label>查看年度（只影響這台電腦，關閉瀏覽器後回到目前）<select id="gHist"><option value="0">目前：今年全部＋往年未結案</option>${(S.years||[]).map(y=>`<option value="${y}"${histYear()===y?' selected':''}>${y} 年全部（歷史）</option>`).join('')}</select><span class="muted" style="font-size:11px">新單編號的年份一律依當天日期，不看這裡</span></label>
     <label class="s2">車輛（逗號分隔）<input type="text" id="gVeh" value="${esc(st.vehicles.join(','))}"></label>
     <label>Brand（逗號分隔）<input type="text" id="gBrand" value="${esc(st.brands.join(','))}"></label>
     <div class="fl s2"><span>逾期判定：排程結束日後超過幾天，仍未送出完工報告就標「逾期」</span><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -2864,7 +2886,7 @@ function renderSet(){
       <label style="display:flex;gap:6px;align-items:center;flex-direction:row"><input type="checkbox" id="gLateW" ${st.lateWorkdays?'checked':''}> 只算工作天（跳過週六、日）</label></div>
       <span class="muted" style="font-size:11px">0 天＝結束日隔天就算逾期；1 天＋只算工作天＝週五的案件下週二才算逾期</span></div>
     <label class="s2">休息時段（完工報告工時自動扣除；逗號分隔，例：12:00-13:00,17:30-18:00）<input type="text" id="gBreaks" value="${esc((Array.isArray(st.breaks)?st.breaks:['12:00-13:00']).join(','))}"></label>
-    <label>流水號起始（${esc(st.year)} 年）<input type="number" id="gFsnStart" min="1" max="9999" value="${fsnStart(st.year)}"><span class="muted" style="font-size:11px">每位業務各自從此號開始編；低於此號的單號（手開紙本）不影響配號</span></label>
+    <label>流水號起始（${curYear()} 年）<input type="number" id="gFsnStart" min="1" max="9999" value="${fsnStart(curYear())}"><span class="muted" style="font-size:11px">每位業務各自從此號開始編；低於此號的單號（手開紙本）不影響配號</span></label>
     <label class="s2">內部派工類別（逗號分隔）<input type="text" id="gJobCats" value="${esc(jobCats().join(','))}"></label><label class="s2">不需回報的派工類別（逗號分隔，日期過後自動結案）<input type="text" id="gJobNoRep" value="${esc(jobNoRep().join(','))}"></label>
     <label class="s2">需求單位（逗號分隔）<input type="text" id="gDept" value="${esc((st.depts||[]).join(','))}"></label>
     <label class="s4">報工系統網址（派工訊息的報工連結用；空白＝${BG_DEFAULT}）<input type="text" id="gBg" value="${esc(st.baogongUrl||'')}" placeholder="${BG_DEFAULT}"></label>
@@ -2911,7 +2933,7 @@ function renderSet(){
   if(tab==='seg')body=`<label class="fl" style="max-width:600px">每行：代碼 名稱<textarea id="segT" rows="20">${esc(st.segments.map(s=>s.code+' '+s.name).join('\n'))}</textarea></label><button class="btn pri" id="segSave" style="margin-top:10px">儲存</button>`;
   if(tab==='data')body=`<div class="grid" style="max-width:820px">
     <div class="panel"><div class="ph"><h2>匯入舊資料（切換時做一次）</h2></div><div class="pb" style="display:flex;flex-direction:column;gap:10px">
-      <div class="muted">讀取業務的 Field Service Tracking.xlsx（${S.set.year} 工作表），以及舊排程看板的 fs_schedule.json（選填，帶入排程日期、人員、車輛、狀態）。已存在的 FSN 會略過，不會覆蓋。</div>
+      <div class="muted">讀取業務的 Field Service Tracking.xlsx（${curYear()} 工作表），以及舊排程看板的 fs_schedule.json（選填，帶入排程日期、人員、車輛、狀態）。已存在的 FSN 會略過，不會覆蓋。</div>
       <div><button class="btn" id="imX">① 選擇業務 Excel</button> <span id="imXs" class="muted">${S.imWb?'✓ 已讀取':''}</span></div>
       <div><button class="btn" id="imJ">② 選擇舊 fs_schedule.json（選填）</button> <span id="imJs" class="muted">${S.imJson?'✓ 已讀取':''}</span></div>
       <div><button class="btn pri" id="imGo" ${S.imWb?'':'disabled'}>開始匯入</button> <span id="imP" class="muted"></span></div></div></div>
@@ -2930,7 +2952,8 @@ function bindSet(){
   on('sPick',pickRoot);
   const csv=id=>$('#'+id).value.split(/[,，]/).map(s=>s.trim()).filter(Boolean);
   // 一般
-  on('gSave',()=>{const fs0=+$('#gFsnStart').value;if(!(fs0>=1&&fs0<=9999)){toast('流水號起始請填 1～9999');return}st.fsnStart=Object.assign({},st.fsnStart,{[String(st.year)]:fs0});const jc=$('#gJobCats').value.split(/[,，]+/).map(x=>x.trim()).filter(Boolean);if(jc.length)st.jobCats=jc;st.jobNoReport=$('#gJobNoRep').value.split(/[,，]+/).map(x=>x.trim()).filter(Boolean);const bk=$('#gBreaks').value.split(/[,，\s]+/).map(x=>x.trim().replace(/[～~–—]/g,'-')).filter(Boolean);const bad=bk.find(x=>!/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(x));if(bad){toast('休息時段格式錯誤：'+bad+'（例：12:00-13:00）');return}st.breaks=bk;const y=+$('#gYear').value||st.year;st.year=y;st.vehicles=csv('gVeh');st.brands=csv('gBrand');st.depts=csv('gDept');st.lateDays=Math.max(0,parseInt($('#gLate').value)||0);st.lateWorkdays=$('#gLateW').checked;st.baogongUrl=$('#gBg').value.trim();st.svcMap={};$('#gSvcMap').value.split('\n').forEach(l=>{const i=l.indexOf('=');if(i>0)st.svcMap[l.slice(0,i).trim()]=l.slice(i+1).trim()});st.company={name:$('#gCo').value.trim(),addr:$('#gAddr').value.trim(),tel:$('#gTel').value.trim(),fax:$('#gFax').value.trim()};save().then(()=>loadAll())});
+  on('gSave',()=>{const fs0=+$('#gFsnStart').value;if(!(fs0>=1&&fs0<=9999)){toast('流水號起始請填 1～9999');return}st.fsnStart=Object.assign({},st.fsnStart,{[String(curYear())]:fs0});const jc=$('#gJobCats').value.split(/[,，]+/).map(x=>x.trim()).filter(Boolean);if(jc.length)st.jobCats=jc;st.jobNoReport=$('#gJobNoRep').value.split(/[,，]+/).map(x=>x.trim()).filter(Boolean);const bk=$('#gBreaks').value.split(/[,，\s]+/).map(x=>x.trim().replace(/[～~–—]/g,'-')).filter(Boolean);const bad=bk.find(x=>!/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(x));if(bad){toast('休息時段格式錯誤：'+bad+'（例：12:00-13:00）');return}st.breaks=bk;st.vehicles=csv('gVeh');st.brands=csv('gBrand');st.depts=csv('gDept');st.lateDays=Math.max(0,parseInt($('#gLate').value)||0);st.lateWorkdays=$('#gLateW').checked;st.baogongUrl=$('#gBg').value.trim();st.svcMap={};$('#gSvcMap').value.split('\n').forEach(l=>{const i=l.indexOf('=');if(i>0)st.svcMap[l.slice(0,i).trim()]=l.slice(i+1).trim()});st.company={name:$('#gCo').value.trim(),addr:$('#gAddr').value.trim(),tel:$('#gTel').value.trim(),fax:$('#gFax').value.trim()};save().then(()=>loadAll())});
+  {const gh=$('#gHist');if(gh)gh.onchange=async()=>{await setHist(+gh.value||0);toast(+gh.value?`已切換到 ${gh.value} 年全部案件`:'已回到目前')}}
   on('gPwd',async()=>{const a=$('#gP1').value,b=$('#gP2').value;if(a.length<4){toast('密碼至少 4 碼');return}if(a!==b){toast('兩次輸入不同');return}st.adminHash=await sha(a);ss.set('fsd2_admin_ok',adminKey());save('密碼已更新')});
   // 工程師／業務 表格
   if(S.stab==='perm')bindPermSet(st,m,on,save);
@@ -3031,7 +3054,7 @@ function parseSales(wb,y){
 }
 async function importOld(){
   if(S.mode!=='fs'){toast('請先連接資料夾');return}
-  let rows;try{rows=parseSales(S.imWb,S.set.year)}catch(e){toast(e.message);return}
+  let rows;try{rows=parseSales(S.imWb,curYear())}catch(e){toast(e.message);return}
   const old=(S.imJson&&S.imJson.cases)||{};const am=aliasMap();
   const todo=rows.filter(r=>!S.caseData[r.fsn]);
   confirmBox(`業務檔共 ${rows.length} 筆，其中 ${todo.length} 筆尚未在系統中，要匯入嗎？`,async()=>{
@@ -3040,7 +3063,7 @@ async function importOld(){
       const rec=old[s.fsn]||{};const t=nowIso();
       let stage=rec.stage||(s.type==='此單作廢'?'取消':'待安排');if(stage==='已完成待報告')stage='待審核';
       const ci=custInfo(s.cust)||{};
-      const obj={fsn:s.fsn,year:S.set.year,sales:s.sales,no:s.no,seg:s.seg,doc:s.doc,order:s.order,issue:s.issue,type:s.type,cust:s.cust,addr:s.addr||ci.addr||'',contact:ci.contact||'',phone:ci.phone||'',
+      const obj={fsn:s.fsn,year:yearOf({fsn:s.fsn}),sales:s.sales,no:s.no,seg:s.seg,doc:s.doc,order:s.order,issue:s.issue,type:s.type,cust:s.cust,addr:s.addr||ci.addr||'',contact:ci.contact||'',phone:ci.phone||'',
         stage,date:rec.date||'',days:rec.days||1,tStart:rec.tStart||'',tEnd:rec.tEnd||'',staff:(rec.staff||[]).map(a=>am[a]||a),vehicle:rec.vehicle||'',items:rec.items||[],content:rec.content||'',dept:rec.dept||'業務',price:rec.price??'',note:rec.note||'',doneDate:rec.doneDate||'',
         src:'import',signal:null,report:null,createdAt:t,updatedAt:t,updatedBy:'匯入',log:(rec.log||[]).concat([{t,by:'匯入',msg:'由舊 Excel／排程檔匯入'}])};
       try{await writeCase(obj);n++}catch(e){console.warn(e)}
