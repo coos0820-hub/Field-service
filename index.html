@@ -99,6 +99,8 @@ tbody tr:hover{background:#f6f8fb}
 .chip.bdg b{padding-right:30px}
 .chip span{color:#fff;opacity:.92;font-size:11px;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
 .chip .bd{position:absolute;right:4px;top:2px;font-size:10px;font-weight:700;font-style:normal;background:rgba(255,255,255,.92);color:var(--c);border-radius:8px;padding:0 5px;line-height:15px}
+.chip.vgh{background:#fff;border:1.5px dashed var(--c);opacity:.8;cursor:pointer}.chip.vgh b{color:#5a5f66}.chip.vgh span{color:#7a7f86}
+.rvtag{display:inline-block;font-size:11px;font-weight:700;color:#8a5a00;background:#fff3d6;border:1px solid #f0c66e;border-radius:4px;padding:0 5px;margin-left:4px}
 .chip.closed{opacity:.55}.chip.closed .bd{color:#1baf7a}
 .chip.done .bd{color:#9a6a00}
 .chip.late{box-shadow:0 0 0 2px var(--red)}.chip.late .bd{background:var(--red);color:#fff}
@@ -338,7 +340,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 <script>
 'use strict';
 /* ================= 常數 ================= */
-const APPVER='3.6.0（跨年度：編號依當天年份、未結案案件不會消失）';
+const APPVER='3.7.0（需再次施工：同一張單分多次施工，做完才寫一份報告）';
 const BUSCH_LOGO='data:image/png;base64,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';
 (function(){const put=()=>{const h=document.querySelector('header h1');if(h&&!h.querySelector('.hver'))h.insertAdjacentHTML('beforeend','<small class="hver" style="opacity:.65;margin-left:6px">v'+APPVER.replace(/（.*$/,'')+'</small>')};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()})();
 /* ===== 入口網站共用設定（中繼複製到本資料夾的 _共用設定.json）：人員、客戶、機種／型號 ===== */
@@ -624,6 +626,7 @@ function build(){
     c.date=r.date||'';c.days=roundDays(r.days||1);c.slots=caseSlots(c.date,c.days,r.tStart);c.end=c.slots.length?c.slots[c.slots.length-1].d:'';
     c.staff=r.staff||[];
     c.wait=c.issue?(c.stage==='待安排'?diffD(c.issue,t):(c.date?diffD(c.issue,c.date):null)):null;
+    c.vn=visitsOf(r).length;if(c.vn&&c.stage==='待安排'&&r.revisit&&r.revisit.at)c.wait=diffD(String(r.revisit.at).slice(0,10),t);
     c.due=c.end?dueDate(c.end):'';
     c.late=c.stage==='已排程'&&!!c.due&&c.due<t;
     if(r.job){c.job=r.job;c.type='內部派工';c.cust=`［${r.job.cat||'內部'}］${r.cust||r.job.subject||''}`;c.late=false;c.wait=null}
@@ -648,6 +651,71 @@ const slotTag=sl=>sl&&!(sl.am&&sl.pm)?(sl.am?'上午':'下午'):'';
 const slotRank=(c,d)=>{const x=slotOf(c,d);return !x?1:x.am&&x.pm?1:x.am?0:2};
 const fmtDays=n=>(+n||1)%1?String(+n):String(+n||1);
 function onDay(c,d){return !!slotOf(c,d)}
+/* ---------- v3.7 需再次施工（施工梯次）：同一 FSN；每次未完工就把當次排程存進 visits，案件回待安排；全部完工才寫一份完工報告 ---------- */
+const RV_REASONS_DEF=['待料','客戶因素','分批出貨','其他'];
+const rvReasons=()=>S.set&&Array.isArray(S.set.revisitReasons)&&S.set.revisitReasons.length?S.set.revisitReasons:RV_REASONS_DEF;
+const visitsOf=r=>Array.isArray(r&&r.visits)?r.visits:[];
+function rvTag(c){const r=c.r||c,n=visitsOf(r).length;if(!n)return '';const rv=r.revisit||{};const pend=(c.stage||r.stage)==='待安排';
+  return `<span class="rvtag" title="${esc(visitsOf(r).map(v=>`第 ${v.n} 次 ${v.date}${v.noShow?'（未出勤）':''}：${v.reason}${v.note?'－'+v.note:''}`).join('\n'))}">第 ${n+1} 次${pend&&rv.reason?'・'+esc(rv.reason):''}${pend&&rv.expect?'・預計 '+md(rv.expect):''}</span>`}
+function canRevisit(c){const r=c.r||c;return !r.job&&(c.stage||r.stage)==='已排程'&&!!r.date&&can('case.revisit',isOwn(c))}
+const rvSent=fsn=>{try{return (JSON.parse(ls.get('fsd2_revisit')||'{}'))[fsn]}catch(e){return null}};
+function visitDaysCount(v){return v.noShow?0:roundDays(v.days||1)}
+function visitsHtml(r){const V=visitsOf(r);if(!V.length)return '';
+  return `<div class="info" style="background:#fffaf0;display:block"><div style="font-weight:700;margin-bottom:4px">施工紀錄（同一張單分 ${V.length+1} 次施工）</div>
+   <table style="width:100%;font-size:12.5px;border-collapse:collapse">${V.map(v=>`<tr><td style="white-space:nowrap;padding:2px 8px 2px 0">第 ${v.n} 次</td><td style="white-space:nowrap;padding-right:8px">${md(v.date)}${roundDays(v.days||1)!==1?' 起 '+fmtDays(v.days)+' 天':''}${v.noShow?'（未出勤）':''}</td><td style="padding-right:8px">${esc((v.staff||[]).join('、')||'未指派')}</td><td><b>${esc(v.reason)}</b>${v.note?'－'+esc(v.note):''}${v.expect?`　<span class="muted">預計 ${md(v.expect)} 可排</span>`:''}<span class="muted">　${esc(v.by||'')}</span></td></tr>`).join('')}
+   <tr><td style="padding:2px 8px 2px 0"><b>第 ${V.length+1} 次</b></td><td colspan="3">${r.stage==='待安排'?'<b style="color:#8a5a00">待排程</b>':r.date?md(r.date)+'　'+esc((r.staff||[]).join('、')):esc(r.stage||'')}</td></tr></table></div>`}
+function applyRevisit(r,v){
+  const o=JSON.parse(JSON.stringify(r));const n=visitsOf(o).length+1;
+  o.visits=visitsOf(o).concat([{n,date:o.date||'',days:roundDays(o.days||1),tStart:o.tStart||'',tEnd:o.tEnd||'',staff:(o.staff||[]).slice(),vehicle:o.vehicle||'',reason:v.reason,note:v.note||'',expect:v.expect||'',noShow:!!v.noShow,by:v.by,at:v.at,via:v.via||''}]);
+  o.revisit={n:n+1,reason:v.reason,note:v.note||'',expect:v.expect||'',by:v.by,at:v.at};
+  o.stage='待安排';o.date='';o.staff=[];o.vehicle='';
+  o.updatedAt=nowIso();o.updatedBy=v.by||who();
+  o.log=(o.log||[]).concat([{t:o.updatedAt,by:o.updatedBy,msg:`${o.cust}：第 ${n} 次施工${v.noShow?'（未出勤）':''}未完工，需再次施工（${v.reason}${v.note?'：'+v.note:''}）${v.expect?'，預計 '+md(v.expect)+' 可排':''}${v.via?'（'+v.via+'）':''}，改回待安排`}]);
+  if(o.log.length>60)o.log=o.log.slice(-60);
+  return o;
+}
+function revisitDialog(fsn,back){
+  const c=S.byFsn[fsn];if(!c||!canRevisit(c))return;const r=c.r;const n=visitsOf(r).length+1;
+  const dlg=$('#dlg');const past=r.date&&r.date<=today();
+  dlg.innerHTML=`<div class="dh"><h3>⏸ 需再次施工</h3><span class="muted">${esc(c.cust)}｜${esc(fsn)}</span><span style="flex:1"></span><button class="btn" data-x>✕</button></div>
+   <div class="db"><div class="muted" style="font-size:12.5px;margin-bottom:10px">本次（第 ${n} 次，${md(r.date)}${c.days!==1?' 起 '+fmtDays(c.days)+' 天':''}，${esc(c.staff.join('、'))}）沒做完、需要再去一次。送出後案件回到「待安排」，由主任排下一次；<b>這次不用寫完工報告</b>，全部做完再寫一份。</div>
+    <div class="form" style="grid-template-columns:1fr 1fr">
+     <label class="s2"><span class="req">原因</span><span class="tog" id="rvR">${rvReasons().map((x,i)=>`<button type="button" data-rr="${esc(x)}" class="${i===0?'on':''}">${esc(x)}</button>`).join('')}</span></label>
+     <label class="s2"><span class="req">說明</span><textarea id="rvN" rows="3" placeholder="例：第一套控盤已完成，第二套變頻器零件未到；客戶預計 12/10 到貨"></textarea></label>
+     <label>預計可排日期（選填）<input type="date" id="rvE"></label>
+     <label style="flex-direction:row;align-items:center;gap:6px;margin-top:22px"><input type="checkbox" id="rvX" ${past?'':'checked'}> 這次沒有到現場（不列入完工報告工時）</label>
+    </div><div class="errbox" id="rvErr" style="display:none;margin-top:8px"></div></div>
+   <div class="df"><span style="flex:1"></span><button class="btn" data-x>取消</button><button class="btn pri" data-go>送出：需再次施工</button></div>`;
+  dlg.onclick=async e=>{
+    if(e.target.closest('[data-x]')){dlg.close();if(back)back();return}
+    const b=e.target.closest('[data-rr]');if(b){dlg.querySelectorAll('[data-rr]').forEach(x=>x.classList.toggle('on',x===b));return}
+    if(!e.target.closest('[data-go]'))return;
+    const reason=(dlg.querySelector('[data-rr].on')||{}).dataset?.rr||'',note=dlg.querySelector('#rvN').value.trim(),expect=dlg.querySelector('#rvE').value,noShow=dlg.querySelector('#rvX').checked;
+    const err=dlg.querySelector('#rvErr');if(!reason||!note){err.style.display='';err.textContent='請選原因並填寫說明';return}
+    const v={reason,note,expect,noShow,by:who(),at:nowIso()};
+    dlg.close();
+    if(S.ro){await revisitRo(r,v);return}
+    const o=applyRevisit(r,v);
+    await saveCase(fsn,{visits:o.visits,revisit:o.revisit,stage:'待安排',date:'',staff:[],vehicle:''},o.log[o.log.length-1].msg);
+    toast(`已送出：第 ${n} 次未完工，案件回到待安排，等主任排第 ${n+1} 次`);
+  };
+  dlg.showModal();
+}
+async function revisitRo(r,v){
+  try{if(!H.ret)throw new Error('尚未選擇回傳資料夾（按上方「📁 選擇回傳資料夾」）');setSync('busy','送出中…');
+    const item=r.fsn+'_rv_'+nowIso().replace(/\D/g,'').slice(0,14);const od=await retDir(['outbox',item],true);
+    await writeJSON(od,'item.json',{type:'revisit',fsn:r.fsn,year:yearOf(r),base:r.updatedAt,by:v.by,at:v.at,visit:v});
+    await writeJSON(od,'_ready.json',{at:nowIso()});
+    const m=(()=>{try{return JSON.parse(ls.get('fsd2_revisit')||'{}')}catch(e){return {}}})();m[r.fsn]={at:v.at,base:r.updatedAt};ls.set('fsd2_revisit',JSON.stringify(m));
+    setSync('ok','已送出');toast('已送出：中繼上傳後案件會自動回到待安排（約 5～10 分鐘）');render();
+  }catch(e){toast('送出失敗：'+e.message);setSync('err','送出失敗')}
+}
+function ghostChips(d,rowStaff){
+  const out=[];S.cases.forEach(c=>visitsOf(c.r).forEach(v=>{if(v.noShow||!v.date)return;const sl=caseSlots(v.date,v.days,v.tStart).find(x=>x.d===d);if(!sl)return;
+    if(rowStaff!==undefined&&!(rowStaff==='未指派'?!(v.staff||[]).length:(v.staff||[]).includes(rowStaff)))return;
+    out.push(`<div class="chip vgh" style="--c:${typeColor(c.type)}" data-fsn="${esc(c.fsn)}" data-tip="<b>${esc(c.cust)}</b><br>第 ${v.n} 次施工（未完工：${esc(v.reason)}）<br>${esc((v.staff||[]).join('、'))}"><b>第${v.n}次 ${esc(c.cust)}</b><span>${esc(v.reason)}</span></div>`)}));
+  return out.join('');
+}
 function waitCls(w){return w==null?'':w>30?'w3':w>14?'w2':'w1'}
 function who(){return S.role==='sales'?(salesName(ss.get('fsd2_sales')||'')||'業務'):S.role==='admin'?'管理者':S.role==='guest'?'訪客':(ss.get('fsd2_me')||ROLE_SHORT[S.role]||'')}
 
@@ -867,7 +935,7 @@ function chipHtml(c,drag,rowStaff,day){
   const bd=c.late?'逾期':c.stage==='待審核'?'待審':c.stage==='結案'?'✓':'';
   const t=(c.r.tStart?c.r.tStart+'–'+(c.r.tEnd||''):'')+(c.r.vehicle?' · '+c.r.vehicle:'');
   const others=rowStaff===undefined?c.staff:c.staff.filter(s=>s!==rowStaff);
-  return `<div class="chip ${cls}${bd?' bdg':''}" style="--c:${typeColor(c.type)}" data-fsn="${esc(c.fsn)}" ${drag?`draggable="true" data-from="${esc(rowStaff||'')}"`:''} data-tip="<b>${esc(c.cust)}</b><br>${esc(c.type)} · ${esc(c.stage)}${c.late?' · <b>逾期未回報</b>':''}<br>${esc(md(c.date))}${c.days!==1?' 起 '+fmtDays(c.days)+' 天':''}${half?'（'+half+'）':''} ${esc(t)}<br>人員：${esc(c.staff.join('、')||'未指派')}${c.r.content?'<br>'+esc(c.r.content):''}">${bd?`<i class="bd">${bd}</i>`:''}${c.job?'<i class="jb">內部</i>':''}${half?`<i class="hf">${half}</i>`:''}<b>${esc(c.cust)}</b><span>${esc(c.type)}${others.length?' · '+(rowStaff===undefined?'':'+')+esc(others.join('、')):''}</span></div>`;
+  return `<div class="chip ${cls}${bd?' bdg':''}" style="--c:${typeColor(c.type)}" data-fsn="${esc(c.fsn)}" ${drag?`draggable="true" data-from="${esc(rowStaff||'')}"`:''} data-tip="<b>${esc(c.cust)}</b><br>${c.vn?'第 '+(c.vn+1)+' 次施工 · ':''}${esc(c.type)} · ${esc(c.stage)}${c.late?' · <b>逾期未回報</b>':''}<br>${esc(md(c.date))}${c.days!==1?' 起 '+fmtDays(c.days)+' 天':''}${half?'（'+half+'）':''} ${esc(t)}<br>人員：${esc(c.staff.join('、')||'未指派')}${c.r.content?'<br>'+esc(c.r.content):''}">${bd?`<i class="bd">${bd}</i>`:''}${c.job?'<i class="jb">內部</i>':''}${half?`<i class="hf">${half}</i>`:''}<b>${esc(c.cust)}</b><span>${esc(c.type)}${others.length?' · '+(rowStaff===undefined?'':'+')+esc(others.join('、')):''}</span></div>`;
 }
 function renderBoard(){
   const t=today();S.week=S.week||mondayOf(t);
@@ -889,7 +957,7 @@ function renderBoard(){
     g+=`<div class="rh">${esc(s)}<small>${s==='未指派'?'':pdays+' 天'}</small></div>`;
     days.forEach(d=>{const dd=parseD(d);const we=dd.getDay()===0||dd.getDay()===6;
       const cs=mine.filter(c=>onDay(c,d)).sort((a,b)=>slotRank(a,d)-slotRank(b,d));
-      g+=`<div class="cell ${d===t?'today':''} ${we?'we':''}" data-d="${d}" data-s="${esc(s)}">${cs.map(c=>chipHtml(c,canEdit(),s==='未指派'?'':s,d)).join('')}</div>`});
+      g+=`<div class="cell ${d===t?'today':''} ${we?'we':''}" data-d="${d}" data-s="${esc(s)}">${cs.map(c=>chipHtml(c,canEdit(),s==='未指派'?'':s,d)).join('')}${ghostChips(d,s)}</div>`});
   });
   g+='</div>';
   $('#main').innerHTML=`<div class="board">
@@ -897,7 +965,7 @@ function renderBoard(){
      <div class="pb filters" style="padding-bottom:0"><input type="text" id="pq" placeholder="搜尋客戶／FSN／地址" value="${esc(S.pq)}" style="flex:1">
      <select id="ptype"><option value="">全部種類</option>${types.map(x=>`<option ${x===S.ptype?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
      <div class="plist" id="plist">${pend.map(c=>{const ci=custInfo(c.cust);return `<div class="pcard" style="--c:${typeColor(c.type)}" ${canEdit()?'draggable="true"':''} data-fsn="${esc(c.fsn)}">
-       <div class="t"><span>${sigChgOpen(c)?'<b style="color:#b07800" title="開單後被修改，點開確認">⚠ 已修改</b> ':''}${esc(c.cust)}</span><span class="wait ${waitCls(c.wait)}">${c.wait??'-'} 天</span></div>
+       <div class="t"><span>${sigChgOpen(c)?'<b style="color:#b07800" title="開單後被修改，點開確認">⚠ 已修改</b> ':''}${esc(c.cust)}${rvTag(c)}</span><span class="wait ${waitCls(c.wait)}">${c.wait??'-'} 天</span></div>
        <div class="m"><span>${esc(c.type)}</span><span>${esc(c.sales)}${c.r.salesOut?'／'+esc(c.r.salesOut):''}</span><span>${md(c.issue)} 開單</span>${c.order==='X'?'<span style="color:var(--red)">無訂單</span>':''}</div>
        <div class="m">${ci&&ci.km?`<span>📍${esc(ci.area||'')} ${ci.km?ci.km+'km':''} ${ci.min?'· '+ci.min+'分':''}</span>`:`<span class="muted">${esc(c.addr.slice(0,18))}</span>`}</div></div>`}).join('')||'<div class="empty">沒有待安排案件 👍</div>'}</div>
    </div>
@@ -948,7 +1016,7 @@ function renderCal(){
   const vis=S.cases.filter(c=>c.date&&c.stage!=='取消'&&c.end>=start&&c.date<=end);
   const eng=!canEdit();
   const html=days.map(d=>{const cs=vis.filter(c=>onDay(c,d));const out=d.slice(0,7)!==S.month;
-    return `<div class="d ${out?'out':''} ${d===t?'today':''}" data-day="${d}"><span class="n">${+d.slice(8)}</span>${cs.slice(0,4).map(c=>chipHtml(c,false,undefined,d)).join('')}${cs.length>4?`<span class="more">+${cs.length-4} 件</span>`:''}</div>`}).join('');
+    return `<div class="d ${out?'out':''} ${d===t?'today':''}" data-day="${d}"><span class="n">${+d.slice(8)}</span>${cs.slice(0,4).map(c=>chipHtml(c,false,undefined,d)).join('')}${cs.length>4?`<span class="more">+${cs.length-4} 件</span>`:''}${ghostChips(d)}</div>`}).join('');
   const cnt=S.cases.filter(c=>c.date&&c.date.startsWith(S.month)&&c.stage!=='取消').length;
   $('#main').innerHTML=`<div class="panel"><div class="ph"><h2>${+S.month.slice(0,4)} 年 ${+S.month.slice(5)} 月</h2><span class="tag">${cnt} 件</span><span class="sp"></span>
    ${typeLegend()}
@@ -996,7 +1064,7 @@ function renderList(){
    ${S.sel.size&&can('board.drag')?`<div class="batch"><b>已勾選 ${S.sel.size} 件</b> 批次改為：${STAGES.filter(s=>s==='取消'?can('board.cancel'):s==='轉系統部門'?can('board.sys'):true).map(s=>`<button class="btn sm" data-bs="${s}">${s}</button>`).join('')}<span style="flex:1"></span><button class="btn sm" id="clrSel">取消勾選</button></div>`:''}
    <div class="tbl-wrap"><table><thead><tr>${can('board.drag')?'<th style="width:30px"><input type="checkbox" id="selAll"></th>':''}${th('fsn','FSN')}${th('issue','開單日')}${th('sales','業務')}${th('type','種類')}${th('cust','客戶')}${th('stage','階段')}${th('date','排程日')}<th>人員</th><th>車輛</th><th>工作內容</th>${th('wait','等待天數')}</tr></thead>
    <tbody>${L.map(c=>`<tr data-fsn="${esc(c.fsn)}">${can('board.drag')?`<td><input type="checkbox" data-ck="${esc(c.fsn)}" ${S.sel.has(c.fsn)?'checked':''}></td>`:''}<td style="white-space:nowrap">${esc(c.fsn)}</td><td>${md(c.issue)}</td><td>${esc(c.sales)}</td><td>${esc(c.type)}</td><td>${esc(c.cust)}</td>
-   <td><span class="stg" style="--c:${SC[c.stage]}"><i></i>${esc(c.stage)}</span>${c.late?' <b style="color:var(--red)">逾期</b>':''}</td><td style="white-space:nowrap">${md(c.date)}${c.days!==1?' ·'+fmtDays(c.days)+'天':''}</td><td>${esc(c.staff.join('、'))}</td><td>${esc(c.r.vehicle||'')}</td><td class="muted" style="max-width:260px">${esc((c.r.content||'').slice(0,40))}</td><td class="wait ${c.stage==='待安排'?waitCls(c.wait):''}">${c.wait??''}</td></tr>`).join('')}</tbody></table>
+   <td><span class="stg" style="--c:${SC[c.stage]}"><i></i>${esc(c.stage)}</span>${c.late?' <b style="color:var(--red)">逾期</b>':''}${rvTag(c)}</td><td style="white-space:nowrap">${md(c.date)}${c.days!==1?' ·'+fmtDays(c.days)+'天':''}</td><td>${esc(c.staff.join('、'))}</td><td>${esc(c.r.vehicle||'')}</td><td class="muted" style="max-width:260px">${esc((c.r.content||'').slice(0,40))}</td><td class="wait ${c.stage==='待安排'?waitCls(c.wait):''}">${c.wait??''}</td></tr>`).join('')}</tbody></table>
    ${L.length?'':'<div class="empty">沒有符合的案件</div>'}</div></div>`;
   const m=$('#main');
   $('#fq').oninput=e=>{f.q=e.target.value;const p=e.target.selectionStart;renderList();const n=$('#fq');n.focus();n.setSelectionRange(p,p)};
@@ -1063,7 +1131,7 @@ function openCase(fsn,prefill){
     <div class="w2c"><span>單據號碼</span>${esc(c.doc||'-')}</div><div><span>Segment</span>${esc(c.seg)}</div><div><span>距離</span>${ci&&ci.km?`單程 ${ci.km} km · ${ci.min||'?'} 分`:'—'}</div>
     <div class="w4c"><span>地址</span>${esc(c.addr)} <a href="${map}" target="_blank" rel="noopener">地圖 ↗</a></div>
    </div>
-   ${sigChgHtml(c,canEdit())}${c.r.signal?sigSummary(c.r):''}
+   ${sigChgHtml(c,canEdit())}${c.r.signal?sigSummary(c.r):''}${visitsHtml(c.r)}
    <form class="form" id="cf" onsubmit="return false">
     <label>階段<select name="stage" ${stOpts.length<2?'disabled':''}>${stOpts.map(s=>`<option ${s===r.stage?'selected':''}>${s}</option>`).join('')}</select></label>
     <label>排程日期<input type="date" name="date" value="${esc(r.date)}" ${eng?'disabled':''}></label>
@@ -1082,7 +1150,7 @@ function openCase(fsn,prefill){
    </form>
    ${can('board.log',isOwn(c))?'':'<!--'}<div class="log">${(r.log||[]).slice().reverse().map(l=>`<div>${esc(l.t.slice(0,16).replace('T',' '))} · ${esc(l.by||'')} · ${esc(l.msg)}</div>`).join('')||'尚無紀錄'}</div>${can('board.log',isOwn(c))?'':'-->'}
   </div>
-  <div class="df">${(c.r.report&&can('rep.print',isOwn(c)))||(canEditReport(c.r)&&['已排程','待審核','結案'].includes(c.stage))?`<button class="btn" data-rpt>📝 完工報告</button>`:''}${c.r.signal&&can('sig.print',isOwn(c))?'<button class="btn" data-psig>🖨 訊息單</button>':''}${can('prep.print',isOwn(c))&&!['取消','轉系統部門'].includes(c.stage)?'<button class="btn" data-prep>🧾 出發列印</button>':''}${can('case.editId')?'<button class="btn" data-eid>✎ 開單日／單號</button>':''}${c.r.signal&&canEditSig(c)?'<button class="btn" data-esig>✎ 編輯訊息單</button>':''}${st.baogongUrl?`<a class="btn" href="${esc(st.baogongUrl)}${st.baogongUrl.includes('?')?'&':'?'}fsn=${encodeURIComponent(c.fsn)}" target="_blank" rel="noopener">報工 ↗</a>`:''}<span style="flex:1"></span><button class="btn" data-x>${ro?'關閉':'取消'}</button>${!eng||stOpts.length>1?'<button class="btn pri" data-save>儲存</button>':''}</div>`;
+  <div class="df">${(c.r.report&&can('rep.print',isOwn(c)))||(canEditReport(c.r)&&['已排程','待審核','結案'].includes(c.stage))?`<button class="btn" data-rpt>📝 完工報告</button>`:''}${c.r.signal&&can('sig.print',isOwn(c))?'<button class="btn" data-psig>🖨 訊息單</button>':''}${can('prep.print',isOwn(c))&&!['取消','轉系統部門'].includes(c.stage)?'<button class="btn" data-prep>🧾 出發列印</button>':''}${can('case.editId')?'<button class="btn" data-eid>✎ 開單日／單號</button>':''}${c.r.signal&&canEditSig(c)?'<button class="btn" data-esig>✎ 編輯訊息單</button>':''}${st.baogongUrl?`<a class="btn" href="${esc(st.baogongUrl)}${st.baogongUrl.includes('?')?'&':'?'}fsn=${encodeURIComponent(c.fsn)}" target="_blank" rel="noopener">報工 ↗</a>`:''}${canRevisit(c)&&!(rvSent(fsn)&&rvSent(fsn).base===c.r.updatedAt)?'<button class="btn" data-revisit style="color:#8a5a00">⏸ 需再次施工</button>':''}<span style="flex:1"></span><button class="btn" data-x>${ro?'關閉':'取消'}</button>${!eng||stOpts.length>1?'<button class="btn pri" data-save>儲存</button>':''}</div>`;
   const F=dlg.querySelector('#cf');
   const renderItems=()=>{dlg.querySelector('#items').innerHTML=r.items.map((it,i)=>`<div class="it"><input type="text" data-im="${i}" value="${esc(it.model)}" placeholder="型號" list="mdl" ${eng?'disabled':''}><input type="number" data-iq="${i}" value="${esc(it.qty)}" placeholder="數量" ${eng?'disabled':''}><button type="button" class="btn sm" data-del="${i}" ${eng?'disabled':''}>✕</button></div>`).join('')+modelList()};
   const conflicts=()=>{
@@ -1105,6 +1173,7 @@ function openCase(fsn,prefill){
     if(e.target.closest('[data-psig]')){printSignal(c.r);return}
     if(e.target.closest('[data-sigack]')){dlg.close();saveCase(fsn,{sigChg:Object.assign({},c.r.sigChg,{ack:{at:nowLocal(),by:who()}})},`${c.cust}：確認訊息單異動（${(c.r.sigChg.items||[]).map(d=>d.l).join('、')}）`);return}
     if(e.target.closest('[data-prep]')){dlg.close();prepDialog(fsn);return}
+    if(e.target.closest('[data-revisit]')){dlg.close();revisitDialog(fsn,()=>openCase(fsn));return}
     if(e.target.closest('[data-eid]')){dlg.close();editIdDialog(fsn);return}
     if(e.target.closest('[data-rpt]')){dlg.close();if(c.stage==='待審核'&&can('rev.view')){reviewDialog(fsn)}else{S.prevView=S.view;openReport(fsn)}return}
     if(e.target.closest('[data-esig]')){dlg.close();S.sigEdit=fsn;S.view='sig';render();return}
@@ -1487,7 +1556,7 @@ function renderMySig(){
   const L=S.cases.filter(c=>c.sales===code||c.r.salesOut===code).sort((a,b)=>((b.issue||'0')+b.fsn).localeCompare((a.issue||'0')+a.fsn));
   $('#main').innerHTML=`<div class="panel"><div class="ph"><h2>我的訊息單（${esc(code)} ${esc(salesName(code))}）</h2><span class="tag">${L.length}</span><span class="sp"></span>${can('sig.new')?'<button class="btn pri" id="mNew">＋ 開訊息單</button>':''}</div>
    <div class="tbl-wrap"><table><thead><tr><th>FSN</th><th>開單日</th><th>客戶</th><th>內容</th><th>階段</th><th>排程日</th><th>工程師</th><th></th></tr></thead><tbody>
-   ${L.map(c=>`<tr data-fsn="${esc(c.fsn)}"><td style="white-space:nowrap">${esc(c.fsn)}</td><td>${md(c.issue)}</td><td>${esc(c.cust)}${DOC_PEND.includes(c.r.doc)?` <span class="tag" style="color:var(--red)">單號${esc(c.r.doc)}</span>`:''}</td><td class="muted">${esc((c.r.content||c.type).slice(0,40))}</td><td><span class="stg" style="--c:${SC[c.stage]}"><i></i>${esc(c.stage)}</span></td><td>${md(c.date)}</td><td>${esc(c.staff.join('、'))}</td>
+   ${L.map(c=>`<tr data-fsn="${esc(c.fsn)}"><td style="white-space:nowrap">${esc(c.fsn)}</td><td>${md(c.issue)}</td><td>${esc(c.cust)}${DOC_PEND.includes(c.r.doc)?` <span class="tag" style="color:var(--red)">單號${esc(c.r.doc)}</span>`:''}</td><td class="muted">${esc((c.r.content||c.type).slice(0,40))}</td><td><span class="stg" style="--c:${SC[c.stage]}"><i></i>${esc(c.stage)}</span>${rvTag(c)}</td><td>${md(c.date)}</td><td>${esc(c.staff.join('、'))}</td>
    <td style="white-space:nowrap">${c.r.signal?`${can('sig.print',true)?`<button class="btn sm" data-pr="${esc(c.fsn)}">🖨</button>`:''}${canEditSig(c)?` <button class="btn sm" data-ed="${esc(c.fsn)}">編輯</button>`:''}`:''}</td></tr>`).join('')}</tbody></table>
    ${L.length?'':'<div class="empty">還沒有訊息單</div>'}</div></div>`;
   if($('#mNew'))$('#mNew').onclick=()=>{S.sf=null;S.sigEdit=null;S.view='sig';render()};
@@ -1601,13 +1670,17 @@ function newReport(r){
     r.prep.units.forEach((p,i)=>{const b=base[i]||base[base.length-1]||{};units.push(Object.assign({},b,{model:p.model||b.model||'',ptype:p.fam||b.ptype||'',sn:p.sn||b.sn||'',svc:(p.svc||b.svc||[]).slice(),svcText:p.svcText||b.svcText||'',tasks:(b.tasks||[]).slice(),_tpl:p.tpl||''}))})}
   units.forEach((u,i)=>{const tpl=g&&g.photo?tplFor(u.tasks?{tasks:u.tasks}:g):[];u.label=LET[i]||String(i+1);u.cond={};u.photos=tpl.map(p=>({t:p.t,u:p.u||'',k:p.k||'',val:'',file:''}));u.chk=newChk(u._tpl!==undefined?u._tpl:chkTplFor(u.ptype));delete u._tpl;u.chkFiles=[];u.docFiles=[]});
   const days=defaultDays(r);
-  return {days,docMode:'all',docFiles:[],s03Files:[],chkSvc:chkDefaultSvc(g),chkOther:'',date:days[0].date,arrival:days[0].arrival,finish:days[days.length-1].finish,laborHr:sumHr(days),laborManual:false,engineers:(r.staff||[]).slice(),failure:(g&&g.notes)||'',units,parts:[],laborDesc:'',findings:'',recommend:'',quote:'',sign:'',signType:'',reportBy:'',submittedAt:'',review:null};
+  return {days,docMode:'all',docFiles:[],s03Files:[],chkSvc:chkDefaultSvc(g),chkOther:'',date:days[0].date,arrival:days[0].arrival,finish:days[days.length-1].finish,laborHr:sumHr(days),laborManual:false,engineers:[...new Set([...visitsOf(r).filter(v=>!v.noShow).flatMap(v=>v.staff||[]),...(r.staff||[])])],failure:(g&&g.notes)||'',units,parts:[],laborDesc:'',findings:'',recommend:'',quote:'',sign:'',signType:'',reportBy:'',submittedAt:'',review:null};
 }
 /* ---------- v3.2 工時：每日一列，扣休息時段（設定 → 一般） ---------- */
 function breaksOf(){const L=(S.set&&Array.isArray(S.set.breaks))?S.set.breaks:['12:00-13:00'];return L.map(x=>String(x).split('-').map(hmm)).filter(([a,b])=>a!=null&&b!=null&&b>a)}
 function netHr(a,b){const x=hmm(a),y=hmm(b);if(x==null||y==null)return '';let m=y-x;if(m<0)m+=1440;else breaksOf().forEach(([p,q])=>{m-=Math.max(0,Math.min(y,q)-Math.max(x,p))});return String(Math.round(Math.max(0,m)/6)/10)}
 function sumHr(days){const t=(days||[]).reduce((a,d)=>a+(+d.hr||0),0);return t?String(Math.round(t*10)/10):''}
 function defaultDays(r){
+  const prev=visitsOf(r).filter(v=>!v.noShow&&v.date).flatMap(v=>daysOf(v));
+  return prev.concat(daysOf(Object.assign({},r,{date:r.date||today()})));
+}
+function daysOf(r){
   const sl=caseSlots(r.date||today(),r.days||1,r.tStart);
   return sl.map(x=>{const tt=sl.length===1&&r.tStart&&r.tEnd?[r.tStart,r.tEnd]:x.am&&x.pm?[r.tStart&&(hmm(r.tStart)<720)?r.tStart:TIMES['全天'][0],r.tEnd&&(hmm(r.tEnd)>780)?r.tEnd:TIMES['全天'][1]]:x.am?TIMES['上午']:TIMES['下午'];
     return {date:x.d,arrival:tt[0],finish:tt[1],hr:netHr(tt[0],tt[1]),manual:false}});
@@ -1824,11 +1897,12 @@ function renderMe(){
   const card=c=>{const r=c.r,g=r.signal,dr=S.ro&&S.roDrafts&&S.roDrafts[c.fsn],rp=dr?dr.rep:r.report;const back=rp&&rp.review&&rp.review.result==='退回'&&!rp.review.resolved;
     return `<div class="mcard" ${c.job?`data-job="${esc(c.fsn)}" style="--c:#5b6b7f;cursor:pointer"`:`style="--c:${back||c.late?'var(--red)':SC[c.stage]}"`}>
     <div class="h"><div><b>${esc(c.cust)}</b><div class="row">${esc(c.fsn)}｜${md(c.date)}${c.days!==1?' 起 '+fmtDays(c.days)+' 天':''} ${esc(r.tStart||'')}${r.tEnd?'–'+esc(r.tEnd):''}</div></div><span class="stg" style="--c:${SC[c.stage]}"><i></i>${back?'報告退回':c.late?'逾期未報告':esc(c.stage)}</span></div>
-    <div>${c.job?`<b style="color:#5b6b7f">內部派工・${esc(c.job.cat||'')}</b>${c.job.note?'　'+esc(c.job.note):''}`:esc(r.content||c.type)}</div>
+    <div>${c.job?`<b style="color:#5b6b7f">內部派工・${esc(c.job.cat||'')}</b>${c.job.note?'　'+esc(c.job.note):''}`:esc(r.content||c.type)}${rvTag(c)}</div>
+    ${c.vn?`<div class="row" style="color:#8a5a00">🔁 ${visitsOf(r).map(v=>`第 ${v.n} 次 ${md(v.date)}${v.noShow?'（未出勤）':''}：${esc(v.reason)}`).join('；')}</div>`:''}
     ${back?`<div class="errbox" style="padding:6px 10px">退回原因：${esc(rp.review.reason)}</div>`:''}
     <div class="row">👥 ${esc(c.staff.join('、'))}${r.vehicle?' · 🚐 '+esc(r.vehicle):''}${g&&g.photo?' · 📷 需照片報告':''}${dr&&dr.rep.sentItem?' · 📤 已回傳，待主任審核':rp&&!rp.submittedAt?' · 📝 草稿':''}</div>
     <div class="row">📍 ${esc(c.addr)}</div>
-    <div class="act">${c.job?jobAct(c,rp):''}${c.job?'':(c.r.signal?`<button class="btn" data-psig="${esc(c.fsn)}">🖨 訊息單</button>`:'')+(c.stage==='已排程'&&can('prep.print',true)?`<button class="btn" data-prep="${esc(c.fsn)}">🧾 出發列印</button>`:'')+(c.stage!=='結案'?`<button class="btn" data-bg="${esc(c.fsn)}" title="開啟報工系統並自動帶入這張單">⏱ 報工</button>`:'')+(c.stage==='已排程'?`<button class="btn pri" data-rep="${esc(c.fsn)}">📝 ${rp?'繼續填寫':'填寫'}完工報告</button>`:`<button class="btn" data-rep="${esc(c.fsn)}">查看報告</button>`)}</div></div>`};
+    <div class="act">${c.job?jobAct(c,rp):''}${c.job?'':(c.r.signal?`<button class="btn" data-psig="${esc(c.fsn)}">🖨 訊息單</button>`:'')+(c.stage==='已排程'&&can('prep.print',true)?`<button class="btn" data-prep="${esc(c.fsn)}">🧾 出發列印</button>`:'')+(c.stage!=='結案'?`<button class="btn" data-bg="${esc(c.fsn)}" title="開啟報工系統並自動帶入這張單">⏱ 報工</button>`:'')+(c.stage==='已排程'&&canRevisit(c)?(rvSent(c.fsn)&&rvSent(c.fsn).base===r.updatedAt?'<span class="muted">📤 已回傳「需再次施工」，同步後回到待安排</span>':`<button class="btn" data-rv2="${esc(c.fsn)}" style="color:#8a5a00">⏸ 需再次施工</button>`):'')+(c.stage==='已排程'?`<button class="btn pri" data-rep="${esc(c.fsn)}">📝 ${rp?'繼續填寫':'填寫'}完工報告</button>`:`<button class="btn" data-rep="${esc(c.fsn)}">查看報告</button>`)}</div></div>`};
   $('#main').innerHTML=`<div style="max-width:780px;margin:0 auto">
    <div class="sec-t">待完成<span class="tag">${todo.length}</span></div><div class="grid">${todo.map(card).join('')||'<div class="empty">目前沒有排程</div>'}</div>
    ${rev.length?`<div class="sec-t">待審核<span class="tag">${rev.length}</span></div><div class="grid">${rev.map(card).join('')}</div>`:''}
@@ -1837,6 +1911,7 @@ function renderMe(){
     const s=e.target.closest('[data-psig]');if(s){printSignal(S.caseData[s.dataset.psig]);return}
     const pp=e.target.closest('[data-prep]');if(pp){prepDialog(pp.dataset.prep);return}
     const bgb=e.target.closest('[data-bg]');if(bgb){openBg(bgb.dataset.bg);return}
+    const rv2=e.target.closest('[data-rv2]');if(rv2){revisitDialog(rv2.dataset.rv2);return}
     const mc=e.target.closest('.mcard[data-job]');if(mc&&!e.target.closest('button')){jobDialog(mc.dataset.job);return}};
 }
 
@@ -2183,7 +2258,7 @@ function jobConvert(fsn){
 const locT=x=>{const d=new Date(x);return isNaN(d)?String(x||''):ymd(d)+' '+d.toTimeString().slice(0,5)};
 const RO_MARKERS=['_READONLY_COPY.json','_看板複本_勿選.txt'];
 const RET_DIR='_returns'; // ASCII 名稱，避免同步工具或瀏覽器對中文資料夾名稱的相容問題
-const RO_ALLOW=new Set(['dash.view','board.view','board.log','board.contact','cal.view','list.view','list.export','rev.view','sig.print','mysig.view','me.view','rep.fill','rep.editOthers','job.done','rep.photo','rep.photoDel','rep.print','msg.view','msg.copy','prep.print']);
+const RO_ALLOW=new Set(['dash.view','board.view','board.log','board.contact','cal.view','list.view','list.export','rev.view','sig.print','mysig.view','me.view','rep.fill','rep.editOthers','job.done','case.revisit','rep.photo','rep.photoDel','rep.print','msg.view','msg.copy','prep.print']);
 async function detectRO(){
   let ro=false;for(const n of RO_MARKERS){try{await H.root.getFileHandle(n);ro=true;break}catch(e){}}
   S.ro=ro;if(ro&&!H.ret){H.ret=await idb.get('ret');if(H.ret){try{S.retOk=(await H.ret.queryPermission({mode:'readwrite'}))==='granted'}catch(e){S.retOk=false}}}
@@ -2258,7 +2333,7 @@ async function listReturns(){
   return out.sort((a,b)=>a.n.localeCompare(b.n));
 }
 async function loadReturns(){
-  const box=$('#retBox');if(!box)return;const L=(await listReturns()).filter(x=>!x.item||!['pin','jobdone'].includes(x.item.type));if($('#retBox')!==box)return;
+  const box=$('#retBox');if(!box)return;const L=(await listReturns()).filter(x=>!x.item||!['pin','jobdone','revisit'].includes(x.item.type));if($('#retBox')!==box)return;
   if(!L.length){box.innerHTML='';return}
   box.innerHTML=`<div class="panel" style="margin-top:12px"><div class="ph"><h2>📥 內網回傳的完工報告</h2><span class="tag">${L.length}</span><span class="muted" style="font-size:12px">工程師在內網電腦送出、由中繼上傳。匯入後會進入上面的待審核清單。</span></div>
    <div class="tbl-wrap"><table><thead><tr><th>FSN</th><th>客戶</th><th>送出</th><th>檔案</th><th>狀態</th><th></th></tr></thead><tbody>
@@ -2298,6 +2373,9 @@ async function processPinReturns(){
       try{if(r&&r.job&&r.stage!=='結案'){const o=JSON.parse(JSON.stringify(r));o.stage='結案';o.doneDate=String(it.done.at||'').slice(0,10)||today();o.job.done=it.done;o.updatedAt=nowIso();o.updatedBy=it.done.by||who();
           o.log=(o.log||[]).concat([{t:o.updatedAt,by:o.updatedBy,msg:`［${o.job.cat}］${o.job.subject}：${it.done.by} 回報完成（內網）${it.done.note?'－'+it.done.note:''}`}]);await writeCase(o,r.updatedAt)}
         await (await H.root.getDirectoryHandle(RET_DIR)).removeEntry(x.n,{recursive:true})}catch(e){console.warn('jobdone',e)}}
+    for(const x of all.filter(x=>x.ok&&x.item&&x.item.type==='revisit')){const it=x.item,r=S.caseData[it.fsn];
+      try{if(r&&r.stage==='已排程'&&!visitsOf(r).some(v=>v.at===it.visit.at)){const o=applyRevisit(r,Object.assign({},it.visit,{via:'內網'}));await writeCase(o,r.updatedAt)}
+        await (await H.root.getDirectoryHandle(RET_DIR)).removeEntry(x.n,{recursive:true})}catch(e){console.warn('revisit',e)}}
     build();
     const L=all.filter(x=>x.ok&&x.item&&x.item.type==='pin');if(!L.length)return;
     /* v3.4.4 起內網不能自己設 PIN：舊版留下的 PIN 回傳一律不套用，直接清掉 */
@@ -2754,6 +2832,7 @@ const PERM_DEF=[
  ['case.editId','排程台','修改開單日／單號','改單號會一併搬移照片，舊單號保留轉址','NNYYNN'],
  ['job.edit','排程台','新增／修改內部派工','沒有訊息單的出勤（勘查、拜訪、訓練、請假…）','NNYYNN'],
  ['job.done','我的排程','內部派工填寫回報','送出後由主任審核','NOYYNN'],
+ ['case.revisit','我的排程','需再次施工','未完工（待料等）時案件回到待安排，等下一次排程；全部做完才寫完工報告','NOYYNN'],
  ['board.contact','排程台','查看客戶聯絡人、電話','','YYYYYN'],
  ['cal.view','月曆','查看月曆','','YYYYYY'],
  ['list.view','案件清單','查看案件清單','','YYYYYY'],
@@ -2846,7 +2925,7 @@ function bindPermSet(st,m,on,save){
   on('pmReset',()=>confirmBox('把所有權限恢復成預設值（2026-10-20 權限設定表）？',()=>{st.perms=defPerms();save('已恢復預設權限')}));
 }
 
-function canEditSig(c){const r=c.r||c;const own=isOwn(c);const pre=(c.stage||r.stage||'待安排')==='待安排';return pre?can('sig.editPre',own):can('sig.editPost',own)}
+function canEditSig(c){const r=c.r||c;const own=isOwn(c);const pre=(c.stage||r.stage||'待安排')==='待安排'&&!visitsOf(r).length;return pre?can('sig.editPre',own):can('sig.editPost',own)}
 
 /* ================= 報工連結（派工訊息 → 報工系統廠外報工自動帶入） ================= */
 const BG_DEFAULT='https://coos0820-hub.github.io/Service-time-reporting/';
@@ -2887,7 +2966,7 @@ function renderSet(){
       <span class="muted" style="font-size:11px">0 天＝結束日隔天就算逾期；1 天＋只算工作天＝週五的案件下週二才算逾期</span></div>
     <label class="s2">休息時段（完工報告工時自動扣除；逗號分隔，例：12:00-13:00,17:30-18:00）<input type="text" id="gBreaks" value="${esc((Array.isArray(st.breaks)?st.breaks:['12:00-13:00']).join(','))}"></label>
     <label>流水號起始（${curYear()} 年）<input type="number" id="gFsnStart" min="1" max="9999" value="${fsnStart(curYear())}"><span class="muted" style="font-size:11px">每位業務各自從此號開始編；低於此號的單號（手開紙本）不影響配號</span></label>
-    <label class="s2">內部派工類別（逗號分隔）<input type="text" id="gJobCats" value="${esc(jobCats().join(','))}"></label><label class="s2">不需回報的派工類別（逗號分隔，日期過後自動結案）<input type="text" id="gJobNoRep" value="${esc(jobNoRep().join(','))}"></label>
+    <label class="s2">內部派工類別（逗號分隔）<input type="text" id="gJobCats" value="${esc(jobCats().join(','))}"></label><label class="s2">不需回報的派工類別（逗號分隔，日期過後自動結案）<input type="text" id="gJobNoRep" value="${esc(jobNoRep().join(','))}"></label><label class="s2">需再次施工的原因（逗號分隔）<input type="text" id="gRvReasons" value="${esc(rvReasons().join(','))}"></label>
     <label class="s2">需求單位（逗號分隔）<input type="text" id="gDept" value="${esc((st.depts||[]).join(','))}"></label>
     <label class="s4">報工系統網址（派工訊息的報工連結用；空白＝${BG_DEFAULT}）<input type="text" id="gBg" value="${esc(st.baogongUrl||'')}" placeholder="${BG_DEFAULT}"></label>
     <label class="s2">服務項目對應（每行：訊息單主旨=報工服務項目）<textarea id="gSvcMap" rows="4">${esc(Object.entries(Object.assign({},SVC_MAP_DEF,st.svcMap||{})).map(([a,b])=>a+'='+b).join('\n'))}</textarea></label>
@@ -2952,7 +3031,7 @@ function bindSet(){
   on('sPick',pickRoot);
   const csv=id=>$('#'+id).value.split(/[,，]/).map(s=>s.trim()).filter(Boolean);
   // 一般
-  on('gSave',()=>{const fs0=+$('#gFsnStart').value;if(!(fs0>=1&&fs0<=9999)){toast('流水號起始請填 1～9999');return}st.fsnStart=Object.assign({},st.fsnStart,{[String(curYear())]:fs0});const jc=$('#gJobCats').value.split(/[,，]+/).map(x=>x.trim()).filter(Boolean);if(jc.length)st.jobCats=jc;st.jobNoReport=$('#gJobNoRep').value.split(/[,，]+/).map(x=>x.trim()).filter(Boolean);const bk=$('#gBreaks').value.split(/[,，\s]+/).map(x=>x.trim().replace(/[～~–—]/g,'-')).filter(Boolean);const bad=bk.find(x=>!/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(x));if(bad){toast('休息時段格式錯誤：'+bad+'（例：12:00-13:00）');return}st.breaks=bk;st.vehicles=csv('gVeh');st.brands=csv('gBrand');st.depts=csv('gDept');st.lateDays=Math.max(0,parseInt($('#gLate').value)||0);st.lateWorkdays=$('#gLateW').checked;st.baogongUrl=$('#gBg').value.trim();st.svcMap={};$('#gSvcMap').value.split('\n').forEach(l=>{const i=l.indexOf('=');if(i>0)st.svcMap[l.slice(0,i).trim()]=l.slice(i+1).trim()});st.company={name:$('#gCo').value.trim(),addr:$('#gAddr').value.trim(),tel:$('#gTel').value.trim(),fax:$('#gFax').value.trim()};save().then(()=>loadAll())});
+  on('gSave',()=>{const fs0=+$('#gFsnStart').value;if(!(fs0>=1&&fs0<=9999)){toast('流水號起始請填 1～9999');return}st.fsnStart=Object.assign({},st.fsnStart,{[String(curYear())]:fs0});const jc=$('#gJobCats').value.split(/[,，]+/).map(x=>x.trim()).filter(Boolean);if(jc.length)st.jobCats=jc;st.jobNoReport=$('#gJobNoRep').value.split(/[,，]+/).map(x=>x.trim()).filter(Boolean);{const rr=$('#gRvReasons').value.split(/[,，]+/).map(x=>x.trim()).filter(Boolean);st.revisitReasons=rr.length?rr:RV_REASONS_DEF.slice()}const bk=$('#gBreaks').value.split(/[,，\s]+/).map(x=>x.trim().replace(/[～~–—]/g,'-')).filter(Boolean);const bad=bk.find(x=>!/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(x));if(bad){toast('休息時段格式錯誤：'+bad+'（例：12:00-13:00）');return}st.breaks=bk;st.vehicles=csv('gVeh');st.brands=csv('gBrand');st.depts=csv('gDept');st.lateDays=Math.max(0,parseInt($('#gLate').value)||0);st.lateWorkdays=$('#gLateW').checked;st.baogongUrl=$('#gBg').value.trim();st.svcMap={};$('#gSvcMap').value.split('\n').forEach(l=>{const i=l.indexOf('=');if(i>0)st.svcMap[l.slice(0,i).trim()]=l.slice(i+1).trim()});st.company={name:$('#gCo').value.trim(),addr:$('#gAddr').value.trim(),tel:$('#gTel').value.trim(),fax:$('#gFax').value.trim()};save().then(()=>loadAll())});
   {const gh=$('#gHist');if(gh)gh.onchange=async()=>{await setHist(+gh.value||0);toast(+gh.value?`已切換到 ${gh.value} 年全部案件`:'已回到目前')}}
   on('gPwd',async()=>{const a=$('#gP1').value,b=$('#gP2').value;if(a.length<4){toast('密碼至少 4 碼');return}if(a!==b){toast('兩次輸入不同');return}st.adminHash=await sha(a);ss.set('fsd2_admin_ok',adminKey());save('密碼已更新')});
   // 工程師／業務 表格
