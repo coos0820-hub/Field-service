@@ -100,6 +100,7 @@ tbody tr:hover{background:#f6f8fb}
 .chip span{color:#fff;opacity:.92;font-size:11px;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
 .chip .bd{position:absolute;right:4px;top:2px;font-size:10px;font-weight:700;font-style:normal;background:rgba(255,255,255,.92);color:var(--c);border-radius:8px;padding:0 5px;line-height:15px}
 .chip.vgh{background:#fff;border:1.5px dashed var(--c);opacity:.8;cursor:pointer}.chip.vgh b{color:#5a5f66}.chip.vgh span{color:#7a7f86}
+.slatag{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 5px;margin-left:4px;border:1px solid #c9ccd1;color:#555;background:#f4f5f7}.slatag.y{background:#fff3c4;border-color:#e6b800;color:#7a5b00}.slatag.r{background:#fde4e4;border-color:#e05050;color:#b00000}.slatag.g{background:#e3f6ec;border-color:#7fcfa4;color:#16794a}
 .rvtag{display:inline-block;font-size:11px;font-weight:700;color:#8a5a00;background:#fff3d6;border:1px solid #f0c66e;border-radius:4px;padding:0 5px;margin-left:4px}
 .chip.closed{opacity:.55}.chip.closed .bd{color:#1baf7a}
 .chip.done .bd{color:#9a6a00}
@@ -340,7 +341,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 <script>
 'use strict';
 /* ================= 常數 ================= */
-const APPVER='3.7.0（需再次施工：同一張單分多次施工，做完才寫一份報告）';
+const APPVER='3.8.0（時效承諾：勾選客戶開單後 N 個工作天內前往）';
 const BUSCH_LOGO='data:image/png;base64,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';
 (function(){const put=()=>{const h=document.querySelector('header h1');if(h&&!h.querySelector('.hver'))h.insertAdjacentHTML('beforeend','<small class="hver" style="opacity:.65;margin-left:6px">v'+APPVER.replace(/（.*$/,'')+'</small>')};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()})();
 /* ===== 入口網站共用設定（中繼複製到本資料夾的 _共用設定.json）：人員、客戶、機種／型號 ===== */
@@ -651,6 +652,26 @@ const slotTag=sl=>sl&&!(sl.am&&sl.pm)?(sl.am?'上午':'下午'):'';
 const slotRank=(c,d)=>{const x=slotOf(c,d);return !x?1:x.am&&x.pm?1:x.am?0:2};
 const fmtDays=n=>(+n||1)%1?String(+n):String(+n||1);
 function onDay(c,d){return !!slotOf(c,d)}
+/* ---------- v3.8 時效承諾：入口網站共用設定勾選客戶「時效承諾」；開單日起 N 個工作天內要前往（扣週六日與共用設定的國定假日） ---------- */
+const SLA_DEF={pickup:7,inspect:5,inspectWarn:3,repair:7};
+const slaSet=()=>Object.assign({},SLA_DEF,(S.shared&&S.shared.sla)||{});
+let _holKey=null,_holSet=new Set();
+function holSet(){const L=(S.shared&&Array.isArray(S.shared.holidays))?S.shared.holidays:[];if(_holKey!==L){_holKey=L;_holSet=new Set(L.map(h=>typeof h==='string'?h.slice(0,10):String(h&&h.d||'').slice(0,10)).filter(Boolean))}return _holSet}
+const isWD=d=>{const w=parseD(d).getDay();return w!==0&&w!==6&&!holSet().has(d)};
+function addWD(d,n){let x=d,k=0;while(k<n){x=addD(x,1);if(isWD(x))k++}return x}
+function wdLeft(from,to){if(to<from){let k=0,x=to;while(x<from){x=addD(x,1);if(isWD(x))k++}return -k}let k=0,x=from;while(x<to){x=addD(x,1);if(isWD(x))k++}return k}
+function slaOf(c){
+  const r=c.r||c;if(r.job||!c.cust&&!r.cust)return null;const ci=custInfo(r.cust||c.cust);if(!ci||!ci.sla)return null;
+  const st=c.stage||r.stage;if(['取消','轉系統部門'].includes(st)||!r.issue)return null;
+  const n=+slaSet().pickup||7,due=addWD(r.issue,n);const V=visitsOf(r);const first=V.length?V[0].date:r.date||'';
+  if(first)return {n,due,first,ok:first<=due,left:null};
+  const left=wdLeft(today(),due);return {n,due,first:'',ok:null,left};
+}
+function slaTag(c,long){const x=slaOf(c);if(!x)return '';
+  if(x.first){if(x.ok)return long?`<span class="slatag g" title="時效承諾：開單後 ${x.n} 個工作天內前往（期限 ${md(x.due)}）">⏱ 時效內</span>`:'';
+    return `<span class="slatag r" title="時效承諾期限 ${md(x.due)}，排程 ${md(x.first)}">⏱ 超過時效（期限 ${md(x.due)}）</span>`}
+  const cls=x.left<=0?'r':x.left<=1?'y':'';
+  return `<span class="slatag ${cls}" title="時效承諾：開單後 ${x.n} 個工作天內前往">⏱ ${x.left<0?'逾期 '+(-x.left)+' 工作天':x.left===0?'今天到期':'剩 '+x.left+' 工作天'}（${md(x.due)}）</span>`}
 /* ---------- v3.7 需再次施工（施工梯次）：同一 FSN；每次未完工就把當次排程存進 visits，案件回待安排；全部完工才寫一份完工報告 ---------- */
 const RV_REASONS_DEF=['待料','客戶因素','分批出貨','其他'];
 const rvReasons=()=>S.set&&Array.isArray(S.set.revisitReasons)&&S.set.revisitReasons.length?S.set.revisitReasons:RV_REASONS_DEF;
@@ -893,7 +914,8 @@ function renderDash(){
   const loadItems=Object.entries(load).map(([l,v])=>({l,v}));
   const top=wait.slice().sort((a,b)=>(b.wait||0)-(a.wait||0)).slice(0,10);
   const chg=C.filter(c=>sigChgOpen(c));
-  $('#main').innerHTML=`${chg.length&&canEdit()?`<div class="warn" style="margin-bottom:12px;cursor:pointer;border-color:#e0a100" id="chgBar">⚠ <b>${chg.length} 張訊息單在開單後被業務修改，尚未確認</b>：${chg.slice(0,5).map(c=>esc(c.cust)).join('、')}${chg.length>5?'…':''}　→ 點這裡到排程台確認（待安排卡片標「⚠ 已修改」）</div>`:''}
+  const slaL=C.filter(c=>{const x=slaOf(c);return x&&((!x.first&&x.left<=1)||(x.first&&!x.ok&&OPEN.includes(c.stage)))});
+  $('#main').innerHTML=`${slaL.length?`<div class="warn" style="margin-bottom:12px;cursor:pointer;border-color:var(--red)" id="slaBar">⏱ <b>時效承諾：${slaL.length} 件即將到期或已超過</b>：${slaL.slice(0,5).map(c=>esc(c.cust)+'（'+md(slaOf(c).due)+'）').join('、')}${slaL.length>5?'…':''}　→ 去排程</div>`:''}${chg.length&&canEdit()?`<div class="warn" style="margin-bottom:12px;cursor:pointer;border-color:#e0a100" id="chgBar">⚠ <b>${chg.length} 張訊息單在開單後被業務修改，尚未確認</b>：${chg.slice(0,5).map(c=>esc(c.cust)).join('、')}${chg.length>5?'…':''}　→ 點這裡到排程台確認（待安排卡片標「⚠ 已修改」）</div>`:''}
   <div class="kpis">
     ${k('待安排',wait.length,'最久等待 '+oldest+' 天',SC['待安排'],'wait')}
     ${k('本週排程',thisWk.length,md(wk)+' – '+md(wkE),SC['已排程'],'week')}
@@ -913,6 +935,7 @@ function renderDash(){
       </tbody></table></div>
   </div>`;
   $('#main').onclick=e=>{
+    if(e.target.closest('#slaBar')){S.view='board';render();return}
     if(e.target.closest('#chgBar')){S.view='board';render();return}
     const a=e.target.closest('[data-act]');
     if(a){const v=a.dataset.act;
@@ -947,7 +970,7 @@ function renderBoard(){
   const types=[...new Set(pend.map(c=>c.type))].sort();
   if(S.ptype)pend=pend.filter(c=>c.type===S.ptype);
   if(S.pq){const q=S.pq.toLowerCase();pend=pend.filter(c=>(c.cust+c.fsn+c.addr+c.sales).toLowerCase().includes(q))}
-  pend.sort((a,b)=>(b.wait||0)-(a.wait||0));
+  pend.sort((a,b)=>{const x=slaOf(a),y=slaOf(b);if(!!x!==!!y)return x?-1:1;if(x&&y&&x.due!==y.due)return x.due.localeCompare(y.due);return (b.wait||0)-(a.wait||0)});
   const cols='110px repeat(7,minmax(110px,1fr))';
   let g=`<div class="wk" style="grid-template-columns:${cols}"><div class="hd"></div>`;
   days.forEach(d=>{const dd=parseD(d);g+=`<div class="hd ${d===t?'today':''}">${md(d)}（${WD[dd.getDay()]}）</div>`});
@@ -965,7 +988,7 @@ function renderBoard(){
      <div class="pb filters" style="padding-bottom:0"><input type="text" id="pq" placeholder="搜尋客戶／FSN／地址" value="${esc(S.pq)}" style="flex:1">
      <select id="ptype"><option value="">全部種類</option>${types.map(x=>`<option ${x===S.ptype?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
      <div class="plist" id="plist">${pend.map(c=>{const ci=custInfo(c.cust);return `<div class="pcard" style="--c:${typeColor(c.type)}" ${canEdit()?'draggable="true"':''} data-fsn="${esc(c.fsn)}">
-       <div class="t"><span>${sigChgOpen(c)?'<b style="color:#b07800" title="開單後被修改，點開確認">⚠ 已修改</b> ':''}${esc(c.cust)}${rvTag(c)}</span><span class="wait ${waitCls(c.wait)}">${c.wait??'-'} 天</span></div>
+       <div class="t"><span>${sigChgOpen(c)?'<b style="color:#b07800" title="開單後被修改，點開確認">⚠ 已修改</b> ':''}${esc(c.cust)}${rvTag(c)}${slaTag(c)}</span><span class="wait ${waitCls(c.wait)}">${c.wait??'-'} 天</span></div>
        <div class="m"><span>${esc(c.type)}</span><span>${esc(c.sales)}${c.r.salesOut?'／'+esc(c.r.salesOut):''}</span><span>${md(c.issue)} 開單</span>${c.order==='X'?'<span style="color:var(--red)">無訂單</span>':''}</div>
        <div class="m">${ci&&ci.km?`<span>📍${esc(ci.area||'')} ${ci.km?ci.km+'km':''} ${ci.min?'· '+ci.min+'分':''}</span>`:`<span class="muted">${esc(c.addr.slice(0,18))}</span>`}</div></div>`}).join('')||'<div class="empty">沒有待安排案件 👍</div>'}</div>
    </div>
@@ -1064,7 +1087,7 @@ function renderList(){
    ${S.sel.size&&can('board.drag')?`<div class="batch"><b>已勾選 ${S.sel.size} 件</b> 批次改為：${STAGES.filter(s=>s==='取消'?can('board.cancel'):s==='轉系統部門'?can('board.sys'):true).map(s=>`<button class="btn sm" data-bs="${s}">${s}</button>`).join('')}<span style="flex:1"></span><button class="btn sm" id="clrSel">取消勾選</button></div>`:''}
    <div class="tbl-wrap"><table><thead><tr>${can('board.drag')?'<th style="width:30px"><input type="checkbox" id="selAll"></th>':''}${th('fsn','FSN')}${th('issue','開單日')}${th('sales','業務')}${th('type','種類')}${th('cust','客戶')}${th('stage','階段')}${th('date','排程日')}<th>人員</th><th>車輛</th><th>工作內容</th>${th('wait','等待天數')}</tr></thead>
    <tbody>${L.map(c=>`<tr data-fsn="${esc(c.fsn)}">${can('board.drag')?`<td><input type="checkbox" data-ck="${esc(c.fsn)}" ${S.sel.has(c.fsn)?'checked':''}></td>`:''}<td style="white-space:nowrap">${esc(c.fsn)}</td><td>${md(c.issue)}</td><td>${esc(c.sales)}</td><td>${esc(c.type)}</td><td>${esc(c.cust)}</td>
-   <td><span class="stg" style="--c:${SC[c.stage]}"><i></i>${esc(c.stage)}</span>${c.late?' <b style="color:var(--red)">逾期</b>':''}${rvTag(c)}</td><td style="white-space:nowrap">${md(c.date)}${c.days!==1?' ·'+fmtDays(c.days)+'天':''}</td><td>${esc(c.staff.join('、'))}</td><td>${esc(c.r.vehicle||'')}</td><td class="muted" style="max-width:260px">${esc((c.r.content||'').slice(0,40))}</td><td class="wait ${c.stage==='待安排'?waitCls(c.wait):''}">${c.wait??''}</td></tr>`).join('')}</tbody></table>
+   <td><span class="stg" style="--c:${SC[c.stage]}"><i></i>${esc(c.stage)}</span>${c.late?' <b style="color:var(--red)">逾期</b>':''}${rvTag(c)}${slaTag(c)}</td><td style="white-space:nowrap">${md(c.date)}${c.days!==1?' ·'+fmtDays(c.days)+'天':''}</td><td>${esc(c.staff.join('、'))}</td><td>${esc(c.r.vehicle||'')}</td><td class="muted" style="max-width:260px">${esc((c.r.content||'').slice(0,40))}</td><td class="wait ${c.stage==='待安排'?waitCls(c.wait):''}">${c.wait??''}</td></tr>`).join('')}</tbody></table>
    ${L.length?'':'<div class="empty">沒有符合的案件</div>'}</div></div>`;
   const m=$('#main');
   $('#fq').oninput=e=>{f.q=e.target.value;const p=e.target.selectionStart;renderList();const n=$('#fq');n.focus();n.setSelectionRange(p,p)};
@@ -1128,7 +1151,7 @@ function openCase(fsn,prefill){
   <div class="db">
    <div class="info">
     <div><span>業務</span>${salesLabel(c.r)}</div><div><span>開單日</span>${esc(c.issue)}</div><div><span>服務種類</span>${esc(c.type)}</div><div><span>訂單</span>${c.order==='X'?'<b style="color:var(--red)">X 無訂單</b>':esc(c.order||'-')}</div>
-    <div class="w2c"><span>單據號碼</span>${esc(c.doc||'-')}</div><div><span>Segment</span>${esc(c.seg)}</div><div><span>距離</span>${ci&&ci.km?`單程 ${ci.km} km · ${ci.min||'?'} 分`:'—'}</div>
+    <div class="w2c"><span>單據號碼</span>${esc(c.doc||'-')}${slaOf(c)?`　${slaTag(c,true)}`:''}</div><div><span>Segment</span>${esc(c.seg)}</div><div><span>距離</span>${ci&&ci.km?`單程 ${ci.km} km · ${ci.min||'?'} 分`:'—'}</div>
     <div class="w4c"><span>地址</span>${esc(c.addr)} <a href="${map}" target="_blank" rel="noopener">地圖 ↗</a></div>
    </div>
    ${sigChgHtml(c,canEdit())}${c.r.signal?sigSummary(c.r):''}${visitsHtml(c.r)}
@@ -1154,10 +1177,11 @@ function openCase(fsn,prefill){
   const F=dlg.querySelector('#cf');
   const renderItems=()=>{dlg.querySelector('#items').innerHTML=r.items.map((it,i)=>`<div class="it"><input type="text" data-im="${i}" value="${esc(it.model)}" placeholder="型號" list="mdl" ${eng?'disabled':''}><input type="number" data-iq="${i}" value="${esc(it.qty)}" placeholder="數量" ${eng?'disabled':''}><button type="button" class="btn sm" data-del="${i}" ${eng?'disabled':''}>✕</button></div>`).join('')+modelList()};
   const conflicts=()=>{
-    const d=F.date.value,days=roundDays(F.days.value);const box=dlg.querySelector('#conf');if(!d||!r.staff.length){box.innerHTML='';return}
+    const d=F.date.value,days=roundDays(F.days.value);const box=dlg.querySelector('#conf');if(!d){box.innerHTML='';return}
     const sl=caseSlots(d,days,F.tStart.value);const hits=[];
-    S.cases.forEach(o=>{if(o.fsn===fsn||!o.date||o.stage==='取消'||!(o.slots||[]).some(x=>sl.some(y=>y.d===x.d&&((x.am&&y.am)||(x.pm&&y.pm)))))return;const ov=o.staff.filter(s=>r.staff.includes(s));if(ov.length)hits.push(`${ov.join('、')} 已排 ${md(o.date)}${o.days!==1?'起'+fmtDays(o.days)+'天':''} ${o.cust}`)});
-    box.innerHTML=hits.length?`<div class="warn">⚠ 人員重疊：${hits.map(esc).join('；')}</div>`:'';
+    if(r.staff.length)S.cases.forEach(o=>{if(o.fsn===fsn||!o.date||o.stage==='取消'||!(o.slots||[]).some(x=>sl.some(y=>y.d===x.d&&((x.am&&y.am)||(x.pm&&y.pm)))))return;const ov=o.staff.filter(s=>r.staff.includes(s));if(ov.length)hits.push(`${ov.join('、')} 已排 ${md(o.date)}${o.days!==1?'起'+fmtDays(o.days)+'天':''} ${o.cust}`)});
+    const sx=slaOf(c);const late=sx&&!visitsOf(c.r).length&&d>sx.due;
+    box.innerHTML=(hits.length?`<div class="warn">⚠ 人員重疊：${hits.map(esc).join('；')}</div>`:'')+(late?`<div class="warn" style="border-color:var(--red);color:#b00000">⏱ 這個客戶有時效承諾：開單後 ${sx.n} 個工作天內前往，期限 <b>${md(sx.due)}</b>，目前排的日期已超過。</div>`:'');
   };
   renderItems();conflicts();
   F.date.onchange=()=>{if(F.date.value&&F.stage.value==='待安排')F.stage.value='已排程';if(!F.date.value&&F.stage.value==='已排程')F.stage.value='待安排';conflicts()};
@@ -1556,7 +1580,7 @@ function renderMySig(){
   const L=S.cases.filter(c=>c.sales===code||c.r.salesOut===code).sort((a,b)=>((b.issue||'0')+b.fsn).localeCompare((a.issue||'0')+a.fsn));
   $('#main').innerHTML=`<div class="panel"><div class="ph"><h2>我的訊息單（${esc(code)} ${esc(salesName(code))}）</h2><span class="tag">${L.length}</span><span class="sp"></span>${can('sig.new')?'<button class="btn pri" id="mNew">＋ 開訊息單</button>':''}</div>
    <div class="tbl-wrap"><table><thead><tr><th>FSN</th><th>開單日</th><th>客戶</th><th>內容</th><th>階段</th><th>排程日</th><th>工程師</th><th></th></tr></thead><tbody>
-   ${L.map(c=>`<tr data-fsn="${esc(c.fsn)}"><td style="white-space:nowrap">${esc(c.fsn)}</td><td>${md(c.issue)}</td><td>${esc(c.cust)}${DOC_PEND.includes(c.r.doc)?` <span class="tag" style="color:var(--red)">單號${esc(c.r.doc)}</span>`:''}</td><td class="muted">${esc((c.r.content||c.type).slice(0,40))}</td><td><span class="stg" style="--c:${SC[c.stage]}"><i></i>${esc(c.stage)}</span>${rvTag(c)}</td><td>${md(c.date)}</td><td>${esc(c.staff.join('、'))}</td>
+   ${L.map(c=>`<tr data-fsn="${esc(c.fsn)}"><td style="white-space:nowrap">${esc(c.fsn)}</td><td>${md(c.issue)}</td><td>${esc(c.cust)}${DOC_PEND.includes(c.r.doc)?` <span class="tag" style="color:var(--red)">單號${esc(c.r.doc)}</span>`:''}</td><td class="muted">${esc((c.r.content||c.type).slice(0,40))}</td><td><span class="stg" style="--c:${SC[c.stage]}"><i></i>${esc(c.stage)}</span>${rvTag(c)}${slaTag(c)}</td><td>${md(c.date)}</td><td>${esc(c.staff.join('、'))}</td>
    <td style="white-space:nowrap">${c.r.signal?`${can('sig.print',true)?`<button class="btn sm" data-pr="${esc(c.fsn)}">🖨</button>`:''}${canEditSig(c)?` <button class="btn sm" data-ed="${esc(c.fsn)}">編輯</button>`:''}`:''}</td></tr>`).join('')}</tbody></table>
    ${L.length?'':'<div class="empty">還沒有訊息單</div>'}</div></div>`;
   if($('#mNew'))$('#mNew').onclick=()=>{S.sf=null;S.sigEdit=null;S.view='sig';render()};
