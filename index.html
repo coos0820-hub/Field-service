@@ -342,7 +342,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 <script>
 'use strict';
 /* ================= 常數 ================= */
-const APPVER='3.9.0（Repair Shop 工程師／Addy 可排程、廠內維修簡易報告、與 Repair Shop 排程衝突警告）';
+const APPVER='3.9.1（業務在「我的訊息單」取消待安排的單、批次改狀態逐件檢查權限、唯讀提示）';
 const BUSCH_LOGO='data:image/png;base64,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';
 (function(){const put=()=>{const h=document.querySelector('header h1');if(h&&!h.querySelector('.hver'))h.insertAdjacentHTML('beforeend','<small class="hver" style="opacity:.65;margin-left:6px">v'+APPVER.replace(/（.*$/,'')+'</small>')};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()})();
 /* ===== 入口網站共用設定（中繼複製到本資料夾的 _共用設定.json）：人員、客戶、機種／型號 ===== */
@@ -1117,12 +1117,14 @@ function batchStage(st){
   const list=[...S.sel];if(!list.length)return;
   confirmBox(`確定將 ${list.length} 件改為「${st}」？`,async()=>{
     setSync('busy','批次儲存中…');let n=0,fail=0;
+    let skip=0;
     for(const f of list){const cur=S.caseData[f];if(!cur)continue;
+      const cc=S.byFsn[f];if(!cc||cc.stage===st||!allowedStages(cc).includes(st)){skip++;continue}
       const r=JSON.parse(JSON.stringify(cur));const old=r.stage||'待安排';r.stage=st;
       if((st==='結案'||st==='待審核')&&!r.doneDate)r.doneDate=r.date||today();
       r.updatedAt=nowIso();r.updatedBy=who();r.log=r.log||[];r.log.push({t:r.updatedAt,by:r.updatedBy,msg:`批次 ${old}→${st}`});
       try{await writeCase(r,cur.updatedAt);n++}catch(e){fail++}}
-    S.sel.clear();build();render();setSync('ok','已儲存');toast(`已批次更新 ${n} 件`+(fail?`，${fail} 件失敗（被他人修改）`:''));
+    S.sel.clear();build();render();setSync('ok','已儲存');toast(`已批次更新 ${n} 件`+(skip?`，${skip} 件跳過（已是「${st}」或沒有權限）`:'')+(fail?`，${fail} 件失敗（被他人修改）`:''));
   });
 }
 function confirmInline(msg,ok){
@@ -1591,14 +1593,37 @@ function renderMySig(){
   const L=S.cases.filter(c=>c.sales===code||c.r.salesOut===code).sort((a,b)=>((b.issue||'0')+b.fsn).localeCompare((a.issue||'0')+a.fsn));
   $('#main').innerHTML=`<div class="panel"><div class="ph"><h2>我的訊息單（${esc(code)} ${esc(salesName(code))}）</h2><span class="tag">${L.length}</span><span class="sp"></span>${can('sig.new')?'<button class="btn pri" id="mNew">＋ 開訊息單</button>':''}</div>
    <div class="tbl-wrap"><table><thead><tr><th>FSN</th><th>開單日</th><th>客戶</th><th>內容</th><th>階段</th><th>排程日</th><th>工程師</th><th></th></tr></thead><tbody>
-   ${L.map(c=>`<tr data-fsn="${esc(c.fsn)}"><td style="white-space:nowrap">${esc(c.fsn)}</td><td>${md(c.issue)}</td><td>${esc(c.cust)}${DOC_PEND.includes(c.r.doc)?` <span class="tag" style="color:var(--red)">單號${esc(c.r.doc)}</span>`:''}</td><td class="muted">${esc((c.r.content||c.type).slice(0,40))}</td><td><span class="stg" style="--c:${SC[c.stage]}"><i></i>${esc(c.stage)}</span>${rvTag(c)}${slaTag(c)}</td><td>${md(c.date)}</td><td>${esc(c.staff.join('、'))}</td>
-   <td style="white-space:nowrap">${c.r.signal?`${can('sig.print',true)?`<button class="btn sm" data-pr="${esc(c.fsn)}">🖨</button>`:''}${canEditSig(c)?` <button class="btn sm" data-ed="${esc(c.fsn)}">編輯</button>`:''}`:''}</td></tr>`).join('')}</tbody></table>
+   ${L.map(c=>`<tr data-fsn="${esc(c.fsn)}"><td style="white-space:nowrap">${esc(c.fsn)}</td><td>${md(c.issue)}</td><td>${esc(c.cust)}${DOC_PEND.includes(c.r.doc)?` <span class="tag" style="color:var(--red)">單號${esc(c.r.doc)}</span>`:''}</td><td class="muted">${esc((c.r.content||c.type).slice(0,40))}</td><td><span class="stg" style="--c:${SC[c.stage]}"><i></i>${esc(c.stage)}</span>${rvTag(c)}${slaTag(c)}${c.stage==='取消'&&c.r.cancel&&c.r.cancel.reason?`<div class="muted" style="font-size:11.5px">原因：${esc(c.r.cancel.reason)}</div>`:''}</td><td>${md(c.date)}</td><td>${esc(c.staff.join('、'))}</td>
+   <td style="white-space:nowrap">${salesCanCancel(c)?`<button class="btn sm" data-cx="${esc(c.fsn)}" style="color:var(--red)" title="標記取消（不會真正刪除，主任／管理者可還原）">取消</button> `:''}${c.r.signal?`${can('sig.print',true)?`<button class="btn sm" data-pr="${esc(c.fsn)}">🖨</button>`:''}${canEditSig(c)?` <button class="btn sm" data-ed="${esc(c.fsn)}">編輯</button>`:''}`:''}</td></tr>`).join('')}</tbody></table>
    ${L.length?'':'<div class="empty">還沒有訊息單</div>'}</div></div>`;
   if($('#mNew'))$('#mNew').onclick=()=>{S.sf=null;S.sigEdit=null;S.view='sig';render()};
   $('#main').onclick=e=>{
     const p=e.target.closest('[data-pr]');if(p){printSignal(S.caseData[p.dataset.pr]);return}
     const d=e.target.closest('[data-ed]');if(d){S.sigEdit=d.dataset.ed;S.sf=null;S.view='sig';render();return}
+    const x=e.target.closest('[data-cx]');if(x){cancelSigDialog(x.dataset.cx);return}
   };
+}
+/* v3.9.1 業務取消自己的訊息單：只限「待安排」（沒排過工程師、沒有施工紀錄）；原因必填；只是標記取消，主任／管理者可還原 */
+function salesCanCancel(c){return !!c&&!S.ro&&S.role==='sales'&&c.sales===myCode()&&c.stage==='待安排'&&!c.vn&&!c.date&&!c.job&&can('board.cancel',true)}
+function cancelSigDialog(fsn){
+  const c=S.byFsn[fsn];if(!salesCanCancel(c)){toast('這張單不能取消（已排程或不是你的單，請找主任）');return}
+  const dlg=$('#dlg');
+  dlg.innerHTML=`<div class="dh"><h3>取消訊息單</h3><span style="flex:1"></span><button class="btn" data-x>✕</button></div>
+   <div class="db"><div style="margin-bottom:8px"><b>${esc(c.fsn)}</b>　${esc(c.cust)}<div class="muted" style="font-size:12.5px">${esc((c.r.content||c.type||'').slice(0,60))}</div></div>
+   <label style="display:block;font-weight:600;margin-bottom:4px">取消原因 <span style="color:var(--red)">*</span></label>
+   <textarea id="cxR" rows="3" style="width:100%;box-sizing:border-box" placeholder="例：客戶取消需求、改由其他單處理、重複開單"></textarea>
+   <div class="muted" style="font-size:12px;margin-top:6px">取消只是標記，檔案不會刪除；要還原請找主任或管理者。</div></div>
+   <div class="df"><button class="btn" data-x>返回</button><button class="btn" data-ok style="background:var(--red);border-color:var(--red);color:#fff">確定取消</button></div>`;
+  dlg.onclick=async e=>{if(e.target.closest('[data-x]')){dlg.close();return}
+    if(!e.target.closest('[data-ok]'))return;
+    const why=$('#cxR').value.trim();if(!why){toast('請填寫取消原因');$('#cxR').focus();return}
+    const cur=S.caseData[fsn];if(!cur){dlg.close();return}
+    if((cur.stage||'待安排')!=='待安排'||cur.date){dlg.close();toast('這張單剛被排程了，不能取消，請找主任');return}
+    const r=JSON.parse(JSON.stringify(cur));r.stage='取消';r.updatedAt=nowIso();r.updatedBy=who();r.cancel={reason:why,by:r.updatedBy,at:r.updatedAt};
+    r.log=r.log||[];r.log.push({t:r.updatedAt,by:r.updatedBy,msg:`業務取消：${why}`});
+    try{setSync('busy','儲存中…');await writeCase(r,cur.updatedAt);dlg.close();build();render();setSync('ok','已儲存');toast(`已取消 ${fsn}`)}
+    catch(err){setSync('err','儲存失敗');toast('取消失敗：'+err.message)}};
+  dlg.showModal();setTimeout(()=>{const t=$('#cxR');if(t)t.focus()},0);
 }
 function sigSummary(r){
   const g=r.signal;
@@ -2424,7 +2449,7 @@ function roBar(){
   const tm=S.relay&&S.relay.t?new Date(S.relay.t).toTimeString().slice(0,5):'—';
   b.className=stale?'stale':'';b.style.display='flex';
   b.onclick=async e=>{if(!e.target.closest('#roRet'))return;let ok=false;if(H.ret&&!S.retOk){ok=await hasPerm(H.ret,true);if(ok){S.retOk=true;await loadRoDrafts()}}else ok=await pickRet();if(ok){roBar();if(S.view==='rep')S.rep=null;render()}};
-  b.innerHTML=S.ro?`<b>🔒 內網唯讀檢視</b><span>資料由中繼每 5 分鐘從 SharePoint 複製，最後同步 <b>${tm}</b>${stale?`（已 ${Math.round(age)} 分鐘沒更新，請確認 ${esc(S.relay.pc||'中繼電腦')} 有開機）`:''}。只能查看；完工報告可以填寫並「送出」回傳給主任審核。</span>${H.ret&&S.retOk?`<span class="muted">回傳資料夾：${esc(H.ret.name)}</span>`:`<button class="btn sm pri" id="roRet">📁 ${H.ret?'允許回傳資料夾':'選擇回傳資料夾'}（填完工報告用）</button>`}`
+  b.innerHTML=S.ro?`<b>🔒 內網唯讀檢視</b><span>資料由中繼每 5 分鐘從 SharePoint 複製，最後同步 <b>${tm}</b>${stale?`（已 ${Math.round(age)} 分鐘沒更新，請確認 ${esc(S.relay.pc||'中繼電腦')} 有開機）`:''}。<b>只能查看，不能排程或修改</b>；完工報告可以填寫並「送出」回傳給主任審核。要排程請用能開 SharePoint 的電腦，⚙ 設定 →「更換資料夾」選 SharePoint 同步的 30_FieldService。</span>${H.ret&&S.retOk?`<span class="muted">回傳資料夾：${esc(H.ret.name)}</span>`:`<button class="btn sm pri" id="roRet">📁 ${H.ret?'允許回傳資料夾':'選擇回傳資料夾'}（填完工報告用）</button>`}`
     :`<b>⚠ 中繼已 ${Math.round(age)} 分鐘沒有同步</b><span>看板與內網電腦的資料停在 ${tm}，請確認 ${esc(S.relay.pc||'中繼電腦')} 有開機並連上網路。</span>`;
 }
 setInterval(()=>{if(S.mode==='fs')roBar()},60000);
@@ -3049,7 +3074,7 @@ function allowedStages(c){
   return STAGES.filter(s=>{
     if(s===c.stage)return true;
     if(c.stage==='取消')return can('board.restore');
-    if(s==='取消')return can('board.cancel',own);
+    if(s==='取消')return S.role!=='sales'&&can('board.cancel',own);
     if(s==='轉系統部門')return can('board.sys');
     return can('board.drag');
   });
