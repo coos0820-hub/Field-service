@@ -101,6 +101,7 @@ tbody tr:hover{background:#f6f8fb}
 .chip .bd{position:absolute;right:4px;top:2px;font-size:10px;font-weight:700;font-style:normal;background:rgba(255,255,255,.92);color:var(--c);border-radius:8px;padding:0 5px;line-height:15px}
 .chip.vgh{background:#fff;border:1.5px dashed var(--c);opacity:.8;cursor:pointer}.chip.vgh b{color:#5a5f66}.chip.vgh span{color:#7a7f86}
 .slatag{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 5px;margin-left:4px;border:1px solid #c9ccd1;color:#555;background:#f4f5f7}.slatag.y{background:#fff3c4;border-color:#e6b800;color:#7a5b00}.slatag.r{background:#fde4e4;border-color:#e05050;color:#b00000}.slatag.g{background:#e3f6ec;border-color:#7fcfa4;color:#16794a}
+.rsb{display:inline-block;font-size:10px;font-weight:700;color:#fff;background:#5b6b7f;border-radius:3px;padding:0 4px;margin-left:4px;vertical-align:middle}
 .rvtag{display:inline-block;font-size:11px;font-weight:700;color:#8a5a00;background:#fff3d6;border:1px solid #f0c66e;border-radius:4px;padding:0 5px;margin-left:4px}
 .chip.closed{opacity:.55}.chip.closed .bd{color:#1baf7a}
 .chip.done .bd{color:#9a6a00}
@@ -341,7 +342,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 <script>
 'use strict';
 /* ================= 常數 ================= */
-const APPVER='3.8.0（時效承諾：勾選客戶開單後 N 個工作天內前往）';
+const APPVER='3.9.0（Repair Shop 工程師／Addy 可排程、廠內維修簡易報告、與 Repair Shop 排程衝突警告）';
 const BUSCH_LOGO='data:image/png;base64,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';
 (function(){const put=()=>{const h=document.querySelector('header h1');if(h&&!h.querySelector('.hver'))h.insertAdjacentHTML('beforeend','<small class="hver" style="opacity:.65;margin-left:6px">v'+APPVER.replace(/（.*$/,'')+'</small>')};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()})();
 /* ===== 入口網站共用設定（中繼複製到本資料夾的 _共用設定.json）：人員、客戶、機種／型號 ===== */
@@ -352,7 +353,8 @@ function applyShared(st,sh){
   /* v3.4.4 共用設定有人員名單時只認共用設定的 PIN（舊版或本系統 settings.json 裡的 PIN 不再算數，避免用舊版程式替別人設 PIN） */const pins={};
   const ppl=(sh.people||[]).filter(p=>p&&p.name);const has=r=>p=>(p.roles||[]).includes(r);
   if(ppl.length){on.people=true;
-    st.staff=ppl.filter(p=>has('eng')(p)||has('chief')(p)).map(p=>({name:p.name,en:p.en||'',title:p.title||'',admin:has('chief')(p),alias:p.alias||[],active:p.active!==false,pin:p.pin||pins[p.name]||''}));
+    st.staff=ppl.filter(p=>has('eng')(p)||has('chief')(p)||has('rs')(p)).map(p=>({name:p.name,en:p.en||'',title:p.title||'',admin:has('chief')(p),grp:(has('eng')(p)||has('chief')(p))?'':'rs',alias:p.alias||[],active:p.active!==false,pin:p.pin||pins[p.name]||''}));
+    st.rss=ppl.filter(has('rsSched')).map(p=>({name:p.name,active:p.active!==false,pin:p.pin||pins[p.name]||''}));
     st.sales=ppl.filter(p=>has('salesOut')(p)||has('salesIn')(p)).map(p=>({code:p.code||p.name,name:p.name,active:p.active!==false,pin:p.pin||pins[p.name]||'',sin:has('salesIn')(p),sout:has('salesOut')(p)}));
     st.viewers=ppl.filter(has('viewer')).map(p=>({name:p.name,title:p.title||'',active:p.active!==false,pin:p.pin||pins[p.name]||''}));}
   if((sh.customers||[]).length){on.cust=true;
@@ -509,7 +511,7 @@ async function loadAll(quiet){
     }
     for(const k of Object.keys(S.caseData))if(!seen.has(k)){delete S.caseData[k];delete S.caseMod[k];changed++}
     await detectRO();await readRelayTime();if(S.ro)await loadRoDrafts();else processPinReturns();
-    S.mode='fs';build();if(!histYear())cacheSave();render();roBar();histBar();if(!S.ro)autoCloseJobs();
+    S.mode='fs';S.rsPlans={};build();if(!histYear())cacheSave();render();roBar();histBar();if(!S.ro)autoCloseJobs();
     setSync('ok','已讀取 '+new Date().toTimeString().slice(0,5));
     if(quiet&&changed)toast(`已更新 ${changed} 筆案件（其他人修改）`);
   }catch(e){console.error(e);setSync('err','讀取失敗');toast('讀取失敗：'+e.message);if(!S.set)render()}
@@ -546,7 +548,7 @@ async function writeSettings(){
 function DEFAULT_SETTINGS(){return {schema:2,year:new Date().getFullYear(),adminHash:'',vehicles:['Zinger','KIA','Canter'],staff:[],sales:[],segments:[],serviceTree:{'到場服務':{},'廠內維修':{}},pumpTypes:{},brands:['BUSCH','OTHERS'],priorities:['Schedule 一般排程','Urgent 緊急','GM Approved 總經理核准'],photoTemplates:{},photoTemplateMap:{},customers:[],depts:['業務','系統','PUMP','維修','庫房','客服','國外'],company:{name:'台灣普熙股份有限公司',addr:'新竹縣湖口鄉成功路1288號',tel:'+886 3 5999580',fax:'+886 3 5999587'},settingsAt:''}}
 function normSettings(s){
   const d=DEFAULT_SETTINGS();s=Object.assign(d,s||{});
-  s.staff=(s.staff||[]).map(x=>Object.assign({name:'',en:'',title:'',admin:false,alias:[],active:true},x));
+  s.staff=(s.staff||[]).map(x=>Object.assign({name:'',en:'',title:'',admin:false,grp:'',alias:[],active:true},x));s.rss=Array.isArray(s.rss)?s.rss:[];
   s.sales=(s.sales||[]).map(x=>Object.assign({code:'',name:'',active:true},x));
   s.customers=(s.customers||[]).map(x=>Object.assign({name:'',contact:'',phone:'',addr:'',segment:'',photo:false,area:'',km:null,min:null},x));
   if(!s.company)s.company=DEFAULT_SETTINGS().company;
@@ -603,6 +605,7 @@ function pendDone(p,L){const c=L.find(x=>x.name===p.cust);if(!c)return false;if(
 function applyPend(p,L){const c=L.find(x=>x.name===p.cust);if(!c)return;if(p.addr)c.addr=p.addr;
   if(p.contact&&p.contact.name){c.contacts=contactsOf(c);const i=c.contacts.findIndex(y=>y.name===p.contact.name);if(i>=0)c.contacts[i].phones=p.contact.phones;else c.contacts.push(JSON.parse(JSON.stringify(p.contact)))}custSync(c)}
 const staffList=all=>S.set.staff.filter(s=>all||s.active).map(s=>s.name);
+const isRsEng=n=>!!(S.set&&S.set.staff.find(x=>x.name===n&&x.grp==='rs'));
 const salesName=code=>(S.set.sales.find(s=>s.code===code)||{}).name||code;
 function aliasMap(){const m={};S.set.staff.forEach(s=>{m[s.name]=s.name;(s.alias||[]).forEach(a=>m[a]=s.name)});return m}
 let _custIdx=null,_custVer=null;
@@ -803,7 +806,9 @@ function roleDialog(force){
   dlg.innerHTML=`<div class="dh"><h3>${S.role?'切換身分':'登入'}</h3>${force?'':'<span style="flex:1"></span><button class="btn" data-x>✕</button>'}</div><div class="db" style="display:flex;flex-direction:column;gap:16px">${cur}
    <div id="rPick" style="display:flex;flex-direction:column;gap:16px">
    <div><div class="muted" style="margin-bottom:6px">業務</div><div class="me-names">${sales.map(s=>`<button class="pill" data-who="sales|${esc(s.code)}">${esc(s.code)} ${esc(s.name)}</button>`).join('')||'<span class="muted">設定裡尚無業務</span>'}</div></div>
-   <div><div class="muted" style="margin-bottom:6px">工程師（★ 排程負責人）</div><div class="me-names">${staff.map(s=>`<button class="pill" data-who="staff|${esc(s.name)}">${s.admin?'★ ':''}${esc(s.name)}</button>`).join('')}</div></div>
+   <div><div class="muted" style="margin-bottom:6px">工程師（★ 排程負責人）</div><div class="me-names">${staff.filter(s=>s.grp!=='rs').map(s=>`<button class="pill" data-who="staff|${esc(s.name)}">${s.admin?'★ ':''}${esc(s.name)}</button>`).join('')}</div></div>
+   ${staff.some(s=>s.grp==='rs')?`<div><div class="muted" style="margin-bottom:6px">Repair Shop 工程師</div><div class="me-names">${staff.filter(s=>s.grp==='rs').map(s=>`<button class="pill" data-who="staff|${esc(s.name)}">${esc(s.name)}</button>`).join('')}</div></div>`:''}
+   ${(S.set.rss||[]).some(v=>v.active)?`<div><div class="muted" style="margin-bottom:6px">Repair Shop 排程</div><div class="me-names">${S.set.rss.filter(v=>v.active).map(v=>`<button class="pill" data-who="rss|${esc(v.name)}">🛠 ${esc(v.name)}</button>`).join('')}</div></div>`:''}
    ${(S.set.viewers||[]).some(v=>v.active)?`<div><div class="muted" style="margin-bottom:6px">檢視者（只能看）</div><div class="me-names">${S.set.viewers.filter(v=>v.active).map(v=>`<button class="pill" data-who="viewer|${esc(v.name)}">${esc(v.name)}</button>`).join('')}</div></div>`:''}
    <div><div class="muted" style="margin-bottom:6px">其他</div><div class="me-names"><button class="pill" data-who="admin|管理者">🔧 系統管理者</button><button class="pill" data-who="guest|訪客">👀 訪客（不登入，只能看）</button></div></div></div>
    ${H.root&&!S.permOk&&FSA?`<div class="warn" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span>${S.permHang?'⚠ '+esc(HANG_MSG):'資料夾還沒連上；點名字時會先要求允許存取。'}</span><span style="flex:1"></span><button class="btn sm pri" id="rPickDir">📁 重新選擇資料夾</button></div>`:''}
@@ -812,7 +817,7 @@ function roleDialog(force){
   const pinBox=$('#rPin'),pick=$('#rPick');
   const showPin=(kind,id)=>{
     if(kind==='guest'){login('guest','guest','訪客');return}
-    const p=kind==='sales'?S.set.sales.find(x=>x.code===id):kind==='staff'?S.set.staff.find(x=>x.name===id):kind==='viewer'?(S.set.viewers||[]).find(x=>x.name===id):null;
+    const p=kind==='sales'?S.set.sales.find(x=>x.code===id):kind==='staff'?S.set.staff.find(x=>x.name===id):kind==='viewer'?(S.set.viewers||[]).find(x=>x.name===id):kind==='rss'?(S.set.rss||[]).find(x=>x.name===id):null;
     /* v3.4.4 密碼和 PIN 只能由入口網站「共用設定」設定；系統裡（含內網）不再提供「第一次設定」，避免先點的人搶走管理者或冒用別人 */
     const portalH=kind==='admin'?portalAdminHash():'';const aHash=kind==='admin'?adminKey():'';
     pick.style.display='none';pinBox.style.display='flex';
@@ -834,6 +839,7 @@ function roleDialog(force){
       if(await sha('pin:'+v)!==p.pin){toast('PIN 錯誤');return}
       if(kind==='sales'){ss.set('fsd2_sales',id);login('sales','sales',id)}
       else if(kind==='viewer'){ss.set('fsd2_me',id);login('viewer','viewer',id)}
+      else if(kind==='rss'){ss.set('fsd2_me',id);login('rss','rss',id)}
       else{ss.set('fsd2_me',id);login(p.admin?'chief':'eng',p.admin?'staff':'eng',id)}
     };
     $('#pinGo').onclick=go;pinBox.onkeydown=e=>{if(e.key==='Enter')go()};
@@ -866,6 +872,7 @@ function roleValid(){
   if(S.role==='admin')return pwdOk();
   if(S.role==='chief'||S.role==='eng'){const p=S.set.staff.find(x=>x.name===myName());return !!(p&&p.active&&(S.role==='chief')===!!p.admin)}
   if(S.role==='viewer')return !!(S.set.viewers||[]).find(x=>x.name===myName()&&x.active);
+  if(S.role==='rss')return !!(S.set.rss||[]).find(x=>x.name===myName()&&x.active);
   if(S.role==='sales')return !!S.set.sales.find(x=>x.code===myCode()&&x.active);
   return S.role==='guest';
 }
@@ -977,10 +984,10 @@ function renderBoard(){
   rows.forEach(s=>{
     const mine=vis.filter(c=>s==='未指派'?!c.staff.length:c.staff.includes(s));
     const pdays=days.filter(d=>mine.some(c=>onDay(c,d))).length;
-    g+=`<div class="rh">${esc(s)}<small>${s==='未指派'?'':pdays+' 天'}</small></div>`;
+    g+=`<div class="rh">${esc(s)}${isRsEng(s)?'<span class="rsb" title="Repair Shop 工程師">RS</span>':''}<small>${s==='未指派'?'':pdays+' 天'}</small></div>`;
     days.forEach(d=>{const dd=parseD(d);const we=dd.getDay()===0||dd.getDay()===6;
       const cs=mine.filter(c=>onDay(c,d)).sort((a,b)=>slotRank(a,d)-slotRank(b,d));
-      g+=`<div class="cell ${d===t?'today':''} ${we?'we':''}" data-d="${d}" data-s="${esc(s)}">${cs.map(c=>chipHtml(c,canEdit(),s==='未指派'?'':s,d)).join('')}${ghostChips(d,s)}</div>`});
+      g+=`<div class="cell ${d===t?'today':''} ${we?'we':''}" data-d="${d}" data-s="${esc(s)}">${cs.map(c=>chipHtml(c,canEdit(),s==='未指派'?'':s,d)).join('')}${ghostChips(d,s)}${s!=='未指派'?rsGhost(d,s):''}</div>`});
   });
   g+='</div>';
   $('#main').innerHTML=`<div class="board">
@@ -1005,6 +1012,7 @@ function renderBoard(){
   $('#wNext').onclick=()=>{S.week=addD(S.week,7);renderBoard()};
   $('#wNow').onclick=()=>{S.week=mondayOf(today());renderBoard()};
   $('#wPick').onchange=e=>{if(e.target.value){S.week=mondayOf(e.target.value);renderBoard()}};
+  if(H.rs&&!renderBoard._rs){renderBoard._rs=1;ensureRsWeeks(days).then(ch=>{renderBoard._rs=0;if(ch&&S.view==='board')renderBoard()}).catch(()=>{renderBoard._rs=0})}
   const m=$('#main');
   m.onclick=e=>{if(e.target.id==='jobNew'){jobDialog(null);return}const c=e.target.closest('[data-fsn]');if(c)openCase(c.dataset.fsn)};
   m.ondragstart=e=>{const c=e.target.closest('[data-fsn]');if(!c)return;e.dataTransfer.setData('text/plain',JSON.stringify({fsn:c.dataset.fsn,from:c.dataset.from??null}));e.dataTransfer.effectAllowed='move'};
@@ -1025,6 +1033,7 @@ function renderBoard(){
     if(!s&&p.from)staff=staff.filter(x=>x!==p.from);
     const dayChanged=d!==c.date;
     if(!dayChanged&&staff.join()===c.staff.join())return;
+    if(H.rs){const sl=caseSlots(d,c.days,c.r.tStart);ensureRsWeeks(sl.map(x=>x.d)).then(()=>{const h=rsHits(sl,staff,c.r.tStart,c.r.tEnd);if(h.length)toast('⚠ 與 Repair Shop 排程重疊：'+h.join('；'))})}
     saveCase(c.fsn,{date:d,staff,stage:c.stage==='待安排'?'已排程':c.stage},`${c.cust}：${dayChanged?'改期 '+md(c.date)+'→'+md(d):''}${staff.join()!==c.staff.join()?' 人員 '+(staff.join('、')||'未指派'):''}`);
   };
 }
@@ -1181,7 +1190,9 @@ function openCase(fsn,prefill){
     const sl=caseSlots(d,days,F.tStart.value);const hits=[];
     if(r.staff.length)S.cases.forEach(o=>{if(o.fsn===fsn||!o.date||o.stage==='取消'||!(o.slots||[]).some(x=>sl.some(y=>y.d===x.d&&((x.am&&y.am)||(x.pm&&y.pm)))))return;const ov=o.staff.filter(s=>r.staff.includes(s));if(ov.length)hits.push(`${ov.join('、')} 已排 ${md(o.date)}${o.days!==1?'起'+fmtDays(o.days)+'天':''} ${o.cust}`)});
     const sx=slaOf(c);const late=sx&&!visitsOf(c.r).length&&d>sx.due;
-    box.innerHTML=(hits.length?`<div class="warn">⚠ 人員重疊：${hits.map(esc).join('；')}</div>`:'')+(late?`<div class="warn" style="border-color:var(--red);color:#b00000">⏱ 這個客戶有時效承諾：開單後 ${sx.n} 個工作天內前往，期限 <b>${md(sx.due)}</b>，目前排的日期已超過。</div>`:'');
+    const rh=H.rs&&r.staff.length?rsHits(sl,r.staff,F.tStart.value,F.tEnd.value):[];
+    if(H.rs&&r.staff.length&&!conflicts._ld){conflicts._ld=1;ensureRsWeeks(sl.map(x=>x.d)).then(ch=>{if(ch&&dlg.open)conflicts();conflicts._ld=0})}
+    box.innerHTML=(hits.length?`<div class="warn">⚠ 人員重疊：${hits.map(esc).join('；')}</div>`:'')+(rh.length?`<div class="warn" style="border-color:var(--red);color:#b00000">⚠ 與 Repair Shop 排程重疊：${rh.map(esc).join('；')}<br><span style="font-size:12px;color:#555">只是提醒，仍可儲存。</span></div>`:'')+(late?`<div class="warn" style="border-color:var(--red);color:#b00000">⏱ 這個客戶有時效承諾：開單後 ${sx.n} 個工作天內前往，期限 <b>${md(sx.due)}</b>，目前排的日期已超過。</div>`:'');
   };
   renderItems();conflicts();
   F.date.onchange=()=>{if(F.date.value&&F.stage.value==='待安排')F.stage.value='已排程';if(!F.date.value&&F.stage.value==='已排程')F.stage.value='待安排';conflicts()};
@@ -1734,6 +1745,7 @@ function calcHr(a,b){if(!a||!b)return '';const [h1,m1]=a.split(':').map(Number),
 function syncPhotoVals(rp){(rp.units||[]).forEach(u=>(u.photos||[]).forEach(p=>{if(p.k&&PK[p.k]&&p.val!==''&&p.val!=null&&!u.cond[PK[p.k]])u.cond[PK[p.k]]=p.val+(p.u||'')}))}
 function repValidate(rp,r){
   if(isJR(rp))return jobValidate(rp);
+  if(isIH(rp))return ihValidate(rp);
   const bad=[];const B=(k,l)=>bad.push([k,l]);
   (rp.days||[]).forEach((d,i)=>{const n=(rp.days.length>1?`第 ${i+1} 天`:'');if(!d.date)B('day'+i,n+'日期');if(!d.arrival)B('day'+i,n+'到達時間');if(!d.finish)B('day'+i,n+'完成時間')});
   if(!rp.engineers.length)B('engineers','工程師');
@@ -1756,16 +1768,16 @@ function openReport(fsn){S.repFsn=fsn;S.rep=null;S.view='rep';render()}
 let repTimer=null;
 function renderRep(){
   const r=S.caseData[S.repFsn];if(!r){S.view=S.role==='eng'?'me':'board';render();return}
-  if(!S.rep||S.repFor!==r.fsn){const dr=S.ro&&S.roDrafts&&S.roDrafts[r.fsn];S.rep=dr?JSON.parse(JSON.stringify(dr.rep)):r.report?JSON.parse(JSON.stringify(r.report)):r.job?newJobReport(r):newReport(r);S.repFor=r.fsn;S.repBad=null}
+  if(!S.rep||S.repFor!==r.fsn){const dr=S.ro&&S.roDrafts&&S.roDrafts[r.fsn];S.rep=dr?JSON.parse(JSON.stringify(dr.rep)):r.report?JSON.parse(JSON.stringify(r.report)):r.job?newJobReport(r):inhouseCase(r)?newInhouseReport(r):newReport(r);S.repFor=r.fsn;S.repBad=null}
   const needRet=S.ro&&canEditReport(r)&&!(H.ret&&S.retOk);
   const rp=S.rep,g=r.signal||{},edit=canEditReport(r)&&!needRet,dis=edit?'':'disabled';const ownR=(r.staff||[]).includes(myName());
   const phUp=edit&&can('rep.photo',ownR)||edit&&!ownR,phDel=edit&&can('rep.photoDel',ownR)||edit&&!ownR;
-  if(!edit&&!can('rep.print',ownR)){$('#main').innerHTML='<div class="empty">沒有查看完工報告的權限</div>';return}if(!isJR(rp))ensureChk(rp,r);
+  if(!edit&&!can('rep.print',ownR)){$('#main').innerHTML='<div class="empty">沒有查看完工報告的權限</div>';return}if(!isSR(rp))ensureChk(rp,r);
   if(S.repBad)S.repBad=repValidate(rp,r);
   const bad=new Set((S.repBad||[]).map(b=>b[0]));const bc=k=>bad.has(k)?'bad':'';
   const staff=[...new Set([...staffList(),...rp.engineers])];
   const rev=rp.review&&rp.review.result==='退回'?`<div class="errbox"><b>⚠ 報告被退回（${esc(rp.review.by)} ${esc(rp.review.at)}）：</b>${esc(rp.review.reason)}</div>`:'';
-  $('#main').innerHTML=isJR(rp)?jobRepHtml(r,rp,{edit,dis,phUp,phDel,bc,needRet,staff,rev,ownR}):`<div class="sf" style="max-width:1100px">
+  $('#main').innerHTML=isJR(rp)?jobRepHtml(r,rp,{edit,dis,phUp,phDel,bc,needRet,staff,rev,ownR}):isIH(rp)?ihRepHtml(r,rp,{edit,dis,phUp,phDel,bc,needRet,staff,rev,ownR}):`<div class="sf" style="max-width:1100px">
    <div class="panel"><div class="ph"><h2>完工報告 Service Report</h2><span class="tag">${esc(r.fsn)}</span><span class="sp"></span><span class="muted" id="repSt"></span><button class="btn sm" id="rpBack">← 返回</button></div>
     <div class="pb">${rev}${S.ro?roRepNote(r,rp,needRet):''}<div class="info" style="margin:0"><div><span>客戶</span>${esc(r.cust)}</div><div><span>服務種類</span>${esc(g.kind||'—')}</div><div><span>服務主旨</span>${esc(g.subject||r.type)}</div><div><span>異常現象</span>${esc((g.tasks||[]).join('、')||'—')}</div>
      <div class="w2c"><span>地址</span>${esc(r.addr)}</div><div><span>聯絡人</span>${esc(r.contact||'')} ${esc(phonesOf(r).filter(p=>p.v).map(p=>p.t+' '+p.v).join('／')||r.phone||'')}</div><div><span>照片報告</span>${g.photo?'<b style="color:var(--red)">需要</b>':'不需要'}</div>
@@ -1802,7 +1814,7 @@ function renderRep(){
     ${edit?`<button class="btn" id="rpSave">儲存草稿</button><button class="btn pri" id="rpSubmit" style="padding:10px 24px">${r.stage==='待審核'?'更新並重新送審':'送出審核'}</button>`:''}
    </div></div>`;
   hydrateImgs($('#main'));
-  if(!isJR(rp)){if(edit&&phUp)ensureInbox(r.fsn).then(()=>loadInbox(r,rp,true));else loadInbox(r,rp,false)}
+  if(!isSR(rp)){if(edit&&phUp)ensureInbox(r.fsn).then(()=>loadInbox(r,rp,true));else loadInbox(r,rp,false)}
   const m=$('#main');
   const dirty=()=>{if(!edit)return;$('#repSt').textContent='編輯中…';clearTimeout(repTimer);repTimer=setTimeout(()=>saveRepDraft(true),2500)};
   m.oninput=e=>{
@@ -1835,6 +1847,10 @@ function renderRep(){
     const ca=t.closest('[data-chkall]');if(ca){const [i,si]=ca.dataset.chkall.split('|').map(Number);const u=rp.units[i];const tp=S.set.checkTemplates[u.chk.tpl];tp.secs[si].items.forEach(it=>{const x=u.chk.res[it.c]=u.chk.res[it.c]||{};if(!x.st)x.st='Y'});renderRep();dirty();return}
     const sv=t.closest('[data-usvc]');if(sv){const [i,v]=sv.dataset.usvc.split('|');const u=rp.units[+i];u.svc=u.svc.includes(v)?u.svc.filter(x=>x!==v):[...u.svc,v];sv.classList.toggle('on');dirty();return}
     const q=t.closest('[data-quote]');if(q){rp.quote=q.dataset.quote;renderRep();dirty();return}
+    const ia=t.closest('[data-ia]');if(ia){const [i,v]=ia.dataset.ia.split('|');const u=rp.units[+i];u.acts=u.acts.includes(v)?u.acts.filter(x=>x!==v):[...u.acts,v];ia.classList.toggle('on');dirty();if(S.repBad)renderRep();return}
+    const ipa=t.closest('[data-ipa]');if(ipa){rp.units[+ipa.dataset.ipa].parts.push({n:'',pn:'',q:''});renderRep();dirty();return}
+    const ipd=t.closest('[data-ipd]');if(ipd){const [i,k]=ipd.dataset.ipd.split('|').map(Number);rp.units[i].parts.splice(k,1);renderRep();dirty();return}
+    const it=t.closest('[data-it]');if(it){const [i,v]=it.dataset.it.split('|');rp.units[+i].test=rp.units[+i].test===v?'':v;renderRep();dirty();return}
     const ud=t.closest('[data-udel]');if(ud){confirmBox('移除這台機台與它的照片資料？',()=>{rp.units.splice(+ud.dataset.udel,1);rp.units.forEach((u,i)=>u.label=LET[i]||String(i+1));renderRep();dirty()});return}
     if(t.id==='uAdd'){const n=rp.units.length;const u0=rp.units[0]||{};rp.units.push({label:LET[n]||String(n+1),model:u0.model||'',ptype:u0.ptype||'',chk:newChk(u0.chk?u0.chk.tpl:''),chkFiles:[],docFiles:[],sn:'',cond:{},photos:(r.signal&&r.signal.photo?tplFor(r.signal):[]).map(p=>({t:p.t,u:p.u||'',k:p.k||'',val:'',file:''}))});renderRep();dirty();return}
     const pa=t.closest('[data-padd]');if(pa){phU(rp,+pa.dataset.padd).photos.push({t:'',u:'',k:'',val:'',file:''});renderRep();dirty();return}
@@ -1902,13 +1918,13 @@ async function submitReport(){
   syncPhotoVals(rp);syncDays(rp);
   const bad=repValidate(rp,r);S.repBad=bad;
   if(bad.length){renderRep();toast('還有 '+bad.length+' 項未完成');const e=document.querySelector('.bad');if(e)e.scrollIntoView({behavior:'smooth',block:'center'});return}
-  if(isJR(rp))rp.photos=(rp.photos||[]).filter(p=>p.file);
+  if(isSR(rp))rp.photos=(rp.photos||[]).filter(p=>p.file);if(isIH(rp))rp.units.forEach(u=>{u.parts=(u.parts||[]).filter(p=>String(p.n||'').trim())});
   rp.submittedAt=nowLocal();rp.submittedBy=who();rp.reportBy=rp.reportBy||who();if(rp.review&&rp.review.result==='退回')rp.review.resolved=true;
   if(S.ro){await submitRo(r,rp);return}
   const patch={report:JSON.parse(JSON.stringify(rp)),doneDate:rp.date};if(!can('rev.approve')||r.stage==='已排程')patch.stage='待審核';
   clearTimeout(repTimer);
   await saveCase(r.fsn,patch,isJR(rp)?`${jobLbl(r)}：送出回報`:`${r.cust}：送出完工報告`,true);
-  toast(isJR(rp)?'回報已送出，等待主任審核':'完工報告已送出，等待排程負責人審核');S.rep=null;S.view=S.role==='eng'?'me':'rev';render();
+  toast(isJR(rp)?'回報已送出，等待主任審核':isIH(rp)?'廠內維修報告已送出，等待審核':'完工報告已送出，等待排程負責人審核');S.rep=null;S.view=S.role==='eng'?'me':'rev';render();
 }
 
 /* ---------- 工程師：我的排程 ---------- */
@@ -1944,25 +1960,25 @@ function renderRev(){
   const L=S.cases.filter(c=>c.stage==='待審核').sort((a,b)=>((a.r.report||{}).submittedAt||'').localeCompare((b.r.report||{}).submittedAt||''));
   $('#main').innerHTML=`<div class="panel"><div class="ph"><h2>待審核報告</h2><span class="tag">${L.length}</span></div>
    <div class="tbl-wrap"><table><thead><tr><th>FSN</th><th>客戶</th><th>內容</th><th>完工日</th><th>工程師</th><th>送出</th><th></th></tr></thead><tbody>
-   ${L.map(c=>{const rp=c.r.report||{};return `<tr data-fsn="${esc(c.fsn)}"><td>${esc(c.fsn)}</td><td>${esc(c.cust)}</td><td class="muted">${c.job?`<span class="tag" style="background:#5b6b7f;color:#fff">內部派工</span> ${c.r.cust?esc((c.job.subject||'').slice(0,36)):''}`:esc((c.r.content||c.type).slice(0,36))}</td><td>${md(c.r.doneDate||rp.date)}</td><td>${esc((rp.engineers||c.staff).join('、'))}</td><td class="muted">${esc(rp.submittedBy||'')} ${esc((rp.submittedAt||'').slice(5))}</td><td style="white-space:nowrap"><button class="btn sm pri" data-rv="${esc(c.fsn)}">${can('rev.approve')?'審核':'查看'}</button></td></tr>`}).join('')}</tbody></table>
+   ${L.map(c=>{const rp=c.r.report||{};return `<tr data-fsn="${esc(c.fsn)}"><td>${esc(c.fsn)}</td><td>${esc(c.cust)}</td><td class="muted">${isIH(rp)?'<span class="tag" style="background:#8a5a00;color:#fff">廠內維修</span> ':''}${c.job?`<span class="tag" style="background:#5b6b7f;color:#fff">內部派工</span> ${c.r.cust?esc((c.job.subject||'').slice(0,36)):''}`:esc((c.r.content||c.type).slice(0,36))}</td><td>${md(c.r.doneDate||rp.date)}</td><td>${esc((rp.engineers||c.staff).join('、'))}</td><td class="muted">${esc(rp.submittedBy||'')} ${esc((rp.submittedAt||'').slice(5))}</td><td style="white-space:nowrap"><button class="btn sm pri" data-rv="${esc(c.fsn)}">${can('rev.approve')?'審核':'查看'}</button></td></tr>`}).join('')}</tbody></table>
    ${L.length?'':'<div class="empty">沒有待審核的報告 👍</div>'}</div></div><div id="retBox"></div>`;
   $('#main').onclick=e=>{const b=e.target.closest('[data-rv]')||e.target.closest('tr[data-fsn]');if(b)reviewDialog(b.dataset.rv||b.dataset.fsn)};
   if(!S.ro&&can('rev.approve'))loadReturns();
 }
 async function reviewDialog(fsn){
   const r=S.caseData[fsn];if(!r)return;const rp=r.report;
-  if(!rp){r.job?jobDialog(fsn):openCase(fsn);return}const jr=isJR(rp);
+  if(!rp){r.job?jobDialog(fsn):openCase(fsn);return}const jr=isJR(rp),ih=isIH(rp);const canOk=ih?can('rev.inhouse'):can('rev.approve'),canBack=ih?can('rev.inhouse'):can('rev.reject');
   const dlg=$('#dlg');
-  dlg.innerHTML=`<div class="dh"><h3>審核：${esc(jr?jobLbl(r):r.cust)}</h3>${jr?'<span class="tag">內部派工回報</span>':''}<span class="muted">${esc(fsn)}</span><span style="flex:1"></span><button class="btn" data-x>✕</button></div>
+  dlg.innerHTML=`<div class="dh"><h3>審核：${esc(jr?jobLbl(r):r.cust)}</h3>${jr?'<span class="tag">內部派工回報</span>':ih?'<span class="tag">廠內維修報告</span>':''}<span class="muted">${esc(fsn)}</span><span style="flex:1"></span><button class="btn" data-x>✕</button></div>
    <div class="db" style="background:#e9eaea"><div class="rv-prev">${reportHtml(r,rp)}</div></div>
-   <div class="df"><button class="btn" data-pr>🖨 列印 PDF</button>${canEditReport(r)?'<button class="btn" data-ed>✎ 修改報告</button>':''}<span style="flex:1"></span>${can('rev.reject')?'<button class="btn dng" data-back>退回</button>':''}${can('rev.approve')?'<button class="btn pri" data-ok>✓ 核准結案</button>':''}</div>`;
+   <div class="df"><button class="btn" data-pr>🖨 列印 PDF</button>${canEditReport(r)?'<button class="btn" data-ed>✎ 修改報告</button>':''}<span style="flex:1"></span>${canBack?'<button class="btn dng" data-back>退回</button>':''}${canOk?'<button class="btn pri" data-ok>✓ 核准結案</button>':''}${ih&&!canOk?'<span class="muted" style="font-size:12px">廠內維修報告由管理者審核，這裡只能查看</span>':''}</div>`;
   dlg.style.width='min(1000px,98vw)';
   dlg.onclick=async e=>{
     if(e.target.closest('[data-x]')){dlg.close();dlg.style.width='';return}
     if(e.target.closest('[data-pr]')){printReport(r,rp);return}
     if(e.target.closest('[data-ed]')){dlg.close();dlg.style.width='';S.prevView='rev';openReport(fsn);return}
-    if(e.target.closest('[data-ok]')){dlg.close();dlg.style.width='';const nr=JSON.parse(JSON.stringify(rp));nr.review={result:'核准',by:who(),at:nowLocal()};await saveCase(fsn,{stage:'結案',report:nr,doneDate:nr.date},jr?`${jobLbl(r)}：回報核准，結案`:`${r.cust}：完工報告核准，結案`);return}
-    if(e.target.closest('[data-back]')){
+    if(e.target.closest('[data-ok]')&&canOk){dlg.close();dlg.style.width='';const nr=JSON.parse(JSON.stringify(rp));nr.review={result:'核准',by:who(),at:nowLocal()};await saveCase(fsn,{stage:'結案',report:nr,doneDate:nr.date},jr?`${jobLbl(r)}：回報核准，結案`:`${r.cust}：完工報告核准，結案`);return}
+    if(e.target.closest('[data-back]')&&canBack){
       dlg.innerHTML=`<div class="dh"><h3>退回原因</h3></div><div class="db"><textarea id="rvR" rows="4" style="width:100%" placeholder="${jr?'例：請補充客戶需求數量；照片請補現場配置':'例：缺機台 B 的運轉時數照片；建議事項請補充報價零件'}"></textarea></div><div class="df"><button class="btn" data-x>取消</button><button class="btn dng" data-go>退回給工程師</button></div>`;
       dlg.onclick=async ev=>{if(ev.target.closest('[data-x]')){dlg.close();dlg.style.width='';return}
         if(ev.target.closest('[data-go]')){const why=$('#rvR').value.trim();if(!why){toast('請填寫退回原因');return}dlg.close();dlg.style.width='';const nr=JSON.parse(JSON.stringify(rp));nr.review={result:'退回',reason:why,by:who(),at:nowLocal()};await saveCase(fsn,{stage:'已排程',report:nr},jr?`${jobLbl(r)}：回報退回（${why}）`:`${r.cust}：完工報告退回（${why}）`)}};
@@ -1974,6 +1990,7 @@ async function reviewDialog(fsn){
 /* ---------- 報告 PDF ---------- */
 function reportHtml(r,rp){
   if(isJR(rp))return jobReportHtml(r,rp);
+  if(isIH(rp))return ihReportHtml(r,rp);
   ensureChk(rp,r);
   const st=S.set,g=r.signal||{},co=st.company||{};
   const head=`<div class="hd"><div><div class="co">${esc(co.name||'台灣普熙股份有限公司')}</div><div style="font-size:9pt">Address: ${esc(co.addr||'')}　Phone: ${esc(co.tel||'')}　Fax: ${esc(co.fax||'')}</div></div><img class="busch" src="${BUSCH_LOGO}" alt="BUSCH"></div>`;
@@ -2008,6 +2025,7 @@ function reportHtml(r,rp){
   return html;
 }
 async function printReport(r,rp){
+  if(isIH(rp)){$('#print').innerHTML=ihReportHtml(r,rp);setSync('busy','準備列印…');await hydrateImgs($('#print'));setSync('ok','');doPrint('廠內維修報告_'+r.fsn+'_'+(r.cust||''));return}
   if(isJR(rp)){$('#print').innerHTML=jobReportHtml(r,rp);setSync('busy','準備列印…');await hydrateImgs($('#print'));setSync('ok','');doPrint('內部派工回報_'+r.fsn+'_'+((r.job||{}).subject||''));return}
   syncPhotoVals(rp);
   $('#print').innerHTML=reportHtml(r,rp);
@@ -2105,6 +2123,9 @@ const jobNoRep=()=>Array.isArray(S.set.jobNoReport)?S.set.jobNoReport:JOB_NOREP_
 const jobNeedRep=r=>!!(r&&r.job)&&!jobNoRep().includes(r.job.cat);
 const jobLbl=r=>`［${(r.job||{}).cat||'內部'}］${(r.job||{}).subject||r.cust||''}`;
 const isJR=rp=>!!rp&&rp.kind==='job';
+const isIH=rp=>!!rp&&rp.kind==='inhouse';
+const isSR=rp=>isJR(rp)||isIH(rp); // 簡易報告（內部派工／廠內維修）：沒有檢查表、S03 掃描、收件匣
+const inhouseCase=r=>!!(r&&r.signal&&r.signal.kind==='廠內維修');
 const phU=(rp,i)=>i<0?{label:'J',photos:rp.photos||(rp.photos=[])}:rp.units[i];
 /* v3.5 內部派工簡易回報：日期／時間（扣休息）＋人員＋執行說明＋照片（選填），送主任審核 */
 function newJobReport(r){const days=defaultDays(r);return {kind:'job',days,date:days[0].date,arrival:days[0].arrival,finish:days[days.length-1].finish,laborHr:sumHr(days),engineers:(r.staff||[]).slice(),note:'',photos:[],reportBy:'',submittedAt:'',review:null}}
@@ -2169,6 +2190,113 @@ function jobReportHtml(r,rp){
   const ph=(rp.photos||[]).filter(p=>p.file);
   for(let i=0;i<ph.length;i+=4){
     html+=`<div class="pf pg">${head}<table style="font-size:9.5pt">${cg}<tr><th>單號</th><td>${esc(r.fsn)}</td><th>日期</th><td>${esc(rp.date||'')}</td></tr><tr><th>主旨</th><td colspan="3">［${esc(j.cat||'')}］${esc(j.subject||'')}</td></tr></table>
+     <div class="pgrid-4">${ph.slice(i,i+4).map((p,k)=>`<div class="pc"><div class="pt">${i+k+1}. ${esc(p.t||'')}</div><div class="pi"><img data-img="${esc(r.fsn)}|${esc(p.file)}"></div></div>`).join('')}</div></div>`;
+  }
+  return html;
+}
+/* ---------- v3.9 與 Repair Shop 排程衝突檢查：唯讀讀取 50_RepairShop\plan\<年-W週>.json（cells["日|人|站別"]=[{ref,start,end,half}]） ---------- */
+const RS_SHIFT_DEF={'全天':['08:30','17:30'],'上午':['08:30','12:00'],'下午':['13:00','17:30'],'加班':['18:00','20:00']};
+function isoWeekKey(s){const d=parseD(s);const t=new Date(d);t.setDate(t.getDate()+3-((t.getDay()+6)%7));const w1=new Date(t.getFullYear(),0,4);return t.getFullYear()+'-W'+String(1+Math.round(((t-w1)/864e5-3+((w1.getDay()+6)%7))/7)).padStart(2,'0')}
+S.rsPlans={};S.rsErr='';
+async function rsOk(){if(!H.rs)return false;try{return (await withTO(H.rs.queryPermission({mode:'read'}),6000))==='granted'}catch(e){return false}}
+async function ensureRsWeeks(dates){
+  if(!H.rs||!(await rsOk()))return false;let ch=false;
+  for(const wk of [...new Set(dates.filter(Boolean).map(isoWeekKey))]){
+    const c=S.rsPlans[wk];if(c&&Date.now()-c.at<120000)continue;
+    let p=null;try{const pd=await withTO(H.rs.getDirectoryHandle('plan'),6000);const f=await withTO((async()=>(await pd.getFileHandle(wk+'.json')).getFile())(),6000);p=JSON.parse((await f.text()).replace(/^﻿/,''))}catch(e){p=null}
+    const old=c&&JSON.stringify(c.p);S.rsPlans[wk]={at:Date.now(),p};if(old!==JSON.stringify(p))ch=true}
+  return ch;
+}
+function rsShift(e){if(e&&e.start&&e.end)return [e.start,e.end];const sh=(S.shared&&S.shared.shifts&&Object.keys(S.shared.shifts).length)?S.shared.shifts:RS_SHIFT_DEF;const v=sh[(e&&e.half)||'全天']||sh['全天']||RS_SHIFT_DEF['全天'];return [v[0],v[1]]}
+function rsEntries(d,staff){const c=S.rsPlans[isoWeekKey(d)];const p=c&&c.p;if(!p||!p.cells)return [];const out=[];
+  for(const [k,L] of Object.entries(p.cells)){const [kd,ks,st]=k.split('|');if(kd!==d||ks!==staff)continue;(L||[]).forEach(e=>{const [a,b]=rsShift(e);out.push({ref:e.ref||'',st:st||'',a,b,pre:!!e.pre})})}
+  return out.sort((x,y)=>x.a.localeCompare(y.a));
+}
+const hmN=t=>{const m=String(t||'').match(/^(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):0};
+function fsIv(sl,tStart,tEnd){const a=tStart||'08:30',b=tEnd||'17:30';return sl.am&&sl.pm?[a,b]:sl.am?[a,'12:00']:['13:00',b]}
+function rsHits(slots,staff,tStart,tEnd){const hits=[];
+  slots.forEach(sl=>{const [a,b]=fsIv(sl,tStart,tEnd);staff.forEach(s=>rsEntries(sl.d,s).forEach(e=>{if(hmN(e.a)<hmN(b)&&hmN(a)<hmN(e.b))hits.push(`${s} ${md(sl.d)} ${e.a}–${e.b} Repair Shop：${e.ref}${e.st?' '+e.st:''}${e.pre?'（預排）':''}`)}))});
+  return hits;
+}
+function rsGhost(d,staff){return rsEntries(d,staff).map(e=>`<div class="chip vgh rsg" style="--c:#5b6b7f" data-tip="<b>Repair Shop 排程</b><br>${esc(e.ref)} ${esc(e.st)}<br>${e.a}–${e.b}${e.pre?'（預排）':''}"><b>RS ${esc(e.ref)}</b><span>${esc(e.st)} ${e.a}–${e.b}</span></div>`).join('')}
+async function pickRs(){try{const d=await showDirectoryPicker({id:'fsd2-rs',mode:'read'});let ok=false;try{await d.getDirectoryHandle('plan');ok=true}catch(e){}
+  H.rs=d;await idb.set('rsroot',d);S.rsPlans={};toast(ok?'已連接 Repair Shop 資料夾：'+d.name:'⚠ '+d.name+' 裡沒有 plan 資料夾，可能不是 50_RepairShop（目前還沒有排程時也會這樣）');render()}catch(e){if(e.name!=='AbortError')toast('選擇失敗：'+e.message)}}
+/* ---------- v3.9 廠內維修簡易完工報告（零件更換／配件加裝為主）：工時＋每台作業類型、更換清單、測試結果＋作業說明＋照片；審核權限 rev.inhouse（預設管理者） ---------- */
+const IH_ACTS=['零件更換','配件加裝','其他'];
+function newInhouseReport(r){
+  const g=r.signal||{};const days=defaultDays(r);const units=[];
+  (g.equip||[]).filter(e=>e.model||e.sn).forEach(e=>units.push({label:LET[units.length]||String(units.length+1),model:normModel(e.model||'')||e.model||'',sn:e.sn||'',svcText:eqSvc(e.subject?e:Object.assign({},e,{subject:g.subject,tasks:g.tasks||[]})),acts:[],parts:[{n:'',pn:'',q:''}],test:'',testNote:''}));
+  if(!units.length)units.push({label:'A',model:'',sn:'',svcText:'',acts:[],parts:[{n:'',pn:'',q:''}],test:'',testNote:''});
+  return {kind:'inhouse',days,date:days[0].date,arrival:days[0].arrival,finish:days[days.length-1].finish,laborHr:sumHr(days),
+    engineers:[...new Set([...visitsOf(r).filter(v=>!v.noShow).flatMap(v=>v.staff||[]),...(r.staff||[])])],units,note:'',photos:[],quote:'',reportBy:'',submittedAt:'',review:null};
+}
+function ihValidate(rp){
+  const bad=[];const B=(k,l)=>bad.push([k,l]);
+  (rp.days||[]).forEach((d,i)=>{const n=(rp.days.length>1?`第 ${i+1} 天`:'');if(!d.date)B('day'+i,n+'日期');if(!d.arrival)B('day'+i,n+'開始時間');if(!d.finish)B('day'+i,n+'完成時間')});
+  if(!(rp.days||[]).length)B('day0','日期');
+  if(!(rp.engineers||[]).length)B('engineers','人員');
+  (rp.units||[]).forEach((u,i)=>{const L='機台 '+u.label;if(!u.acts.length)B('u'+i,L+' 作業類型');if(!u.test)B('u'+i,L+' 測試結果');
+    (u.parts||[]).forEach((p,k)=>{if(String(p.n||'').trim()&&!String(p.q||'').trim())B('u'+i,L+' 第 '+(k+1)+' 列數量')})});
+  if(!String(rp.note||'').trim())B('note','作業說明');
+  if(!rp.quote)B('quote','後續報價');
+  return bad;
+}
+function ihRepHtml(r,rp,o){
+  const g=r.signal||{},{edit,dis,phUp,phDel,bc,needRet,staff,rev}=o;const ph=rp.photos||(rp.photos=[]);
+  return `<div class="sf" style="max-width:1050px">
+   <div class="panel"><div class="ph"><h2>廠內維修報告</h2><span class="tag">${esc(r.fsn)}</span><span class="sp"></span><span class="muted" id="repSt"></span><button class="btn sm" id="rpBack">← 返回</button></div>
+    <div class="pb">${rev}${S.ro?roRepNote(r,rp,needRet):''}<div class="info" style="margin:0"><div class="w2c"><span>客戶</span>${esc(r.cust||'—')}</div><div><span>業務</span>${esc(salesName(r.sales)||r.sales||'')}</div><div><span>排程</span>${md(r.date)}${roundDays(r.days||1)!==1?' 起 '+fmtDays(r.days)+' 天':''}</div>
+     <div class="w4c"><span>內容</span>${esc(r.content||g.subject||'')}</div></div></div></div>
+   <div class="panel"><div class="ph"><h2>工時與人員</h2></div><div class="pb fgrid">
+    ${daysTbl(rp,edit,dis,bc)}
+    <div class="fl s4 ${bc('engineers')}"><span class="req">人員</span><div class="tog">${staff.map(x=>`<button type="button" data-eng="${esc(x)}" class="${rp.engineers.includes(x)?'on':''}" ${dis}>${esc(x)}</button>`).join('')}</div></div>
+   </div></div>
+   <div class="panel"><div class="ph"><h2>設備與作業內容</h2></div><div class="pb" style="display:flex;flex-direction:column;gap:12px">
+    ${rp.units.map((u,i)=>`<div class="info ${bc('u'+i)}" style="display:block;margin:0">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><b>機台 ${esc(u.label)}</b><span>${esc(u.model||'')}</span><label style="display:flex;gap:4px;align-items:center;font-size:13px">S/N <input type="text" data-p="units.${i}.sn" value="${esc(u.sn||'')}" style="width:150px" ${dis}></label>${u.svcText?`<span class="muted" style="font-size:12px">訊息單：${esc(u.svcText)}</span>`:''}</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><span class="req" style="font-size:13px">作業類型</span><span class="tog">${IH_ACTS.map(a=>`<button type="button" data-ia="${i}|${a}" class="${u.acts.includes(a)?'on':''}" ${dis}>${a}</button>`).join('')}</span>
+       <span class="req" style="font-size:13px">測試結果</span><span class="tog">${['OK','NG','不適用'].map(v=>`<button type="button" data-it="${i}|${v}" class="${u.test===v?'on':''}" ${dis}>${v}</button>`).join('')}</span>
+       <input type="text" data-p="units.${i}.testNote" value="${esc(u.testNote||'')}" placeholder="測試說明（選填，例：運轉 30 分鐘真空度正常）" style="flex:1;min-width:220px" ${dis}></div>
+      <table class="eqt" style="width:100%"><thead><tr><th style="width:44%">更換／加裝品名</th><th>料號（選填）</th><th style="width:90px">數量</th><th style="width:40px"></th></tr></thead><tbody>
+       ${u.parts.map((p,k)=>`<tr><td><input type="text" data-p="units.${i}.parts.${k}.n" value="${esc(p.n||'')}" placeholder="例：機械軸封" ${dis}></td><td><input type="text" data-p="units.${i}.parts.${k}.pn" value="${esc(p.pn||'')}" ${dis}></td><td><input type="text" data-p="units.${i}.parts.${k}.q" value="${esc(p.q||'')}" placeholder="1" ${dis}></td><td>${edit?`<button type="button" class="btn sm" data-ipd="${i}|${k}" title="刪除這列">✕</button>`:''}</td></tr>`).join('')}
+      </tbody></table>${edit?`<button type="button" class="btn sm" data-ipa="${i}" style="margin-top:6px">＋ 加一列</button>`:''}</div>`).join('')}
+    <label class="${bc('note')}" style="display:flex;flex-direction:column;gap:4px"><span class="req">作業說明</span><textarea rows="5" data-p="note" placeholder="例：更換機械軸封與 O-ring，加裝 RA0630 進氣過濾器；組裝後運轉測試正常" ${dis}>${esc(rp.note||'')}</textarea></label>
+    <div class="${bc('quote')}" style="display:flex;gap:10px;align-items:center"><span class="req">後續報價</span><span class="tog">${[['YES','需要'],['NO','不需要']].map(([v,l])=>`<button type="button" data-quote="${v}" class="${rp.quote===v?'on':''}" ${dis}>${l}</button>`).join('')}</span></div>
+   </div></div>
+   <div class="panel"><div class="ph"><h2>照片</h2><span class="muted" style="font-size:12px">選填；建議拍作業前、作業後。可旋轉、裁切（4:3）並加說明</span><span class="sp"></span>${phUp?'<button class="btn sm" data-batch="-1">📁 上傳照片（可多選）</button>':''}</div><div class="pb">
+    ${ph.length?`<div class="pgrid">${ph.map((p,k)=>`<div class="pslot ${p.file?'has':''}">
+      <input type="text" class="pcap" data-p="photos.${k}.t" value="${esc(p.t||'')}" placeholder="照片說明（例：作業前）" ${dis}>
+      <div class="pimg" data-pick="-1|${k}">${p.file?`<img data-img="${esc(r.fsn)}|${esc(p.file)}">`:`<span>${phUp?'點選或拖曳照片':'—'}</span>`}</div>
+      <div class="prow"><span style="flex:1"></span>${phUp&&p.file?`<button type="button" class="btn sm" data-pedit="-1|${k}" title="裁切／旋轉">✂ 裁切旋轉</button>`:''}${phDel?`<button type="button" class="btn sm" data-pdel="-1|${k}" title="刪除這張">✕</button>`:''}</div></div>`).join('')}</div>`:`<div class="muted" style="font-size:13px">${phUp?'尚未上傳照片（按右上「上傳照片」）':'沒有照片'}</div>`}
+   </div></div>
+   ${S.repBad&&S.repBad.length?`<div class="errbox" id="rpErr"><b>還有 ${S.repBad.length} 項未完成：</b>${S.repBad.map(b=>esc(b[1])).join('、')}</div>`:''}
+   <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+    ${needRet?'<button class="btn pri" id="rpRet">📁 選擇回傳資料夾後即可填寫</button>':''}<button class="btn" id="rpPrint">🖨 預覽／列印 PDF</button>
+    ${edit?`<button class="btn" id="rpSave">儲存草稿</button><button class="btn pri" id="rpSubmit" style="padding:10px 24px">${r.stage==='待審核'?'更新並重新送審':'送出審核'}</button>`:''}
+   </div></div>`;
+}
+function srHead(){const co=S.set.company||{};return `<div class="hd"><div><div class="co">${esc(co.name||'台灣普熙股份有限公司')}</div><div style="font-size:9pt">Address: ${esc(co.addr||'')}　Phone: ${esc(co.tel||'')}　Fax: ${esc(co.fax||'')}</div></div><img class="busch" src="${BUSCH_LOGO}" alt="BUSCH"></div>`}
+function ihReportHtml(r,rp){
+  const head=srHead(),g=r.signal||{};const cg='<colgroup><col style="width:16%"><col style="width:34%"><col style="width:16%"><col style="width:34%"></colgroup>';
+  const D=rp.days||[];const rv=rp.review||null;const ph=(rp.photos||[]).filter(p=>p.file);
+  let html=`<div class="pf pg">${head}<div class="ttl">廠內維修報告 IN-HOUSE SERVICE REPORT</div>
+   <table style="font-size:10pt">${cg}
+    <tr><th>FSN</th><td>${esc(r.fsn)}</td><th>客戶</th><td>${esc(r.cust||'')}</td></tr>
+    <tr><th>業務</th><td>${esc(salesName(r.sales)||r.sales||'')}</td><th>人員</th><td>${esc((rp.engineers||[]).join('、'))}</td></tr>
+    <tr><th>內容</th><td colspan="3">${esc(r.content||g.subject||'')}</td></tr></table>
+   <table style="font-size:10pt;margin-top:3mm"><tr><th>日期</th><th>開始</th><th>完成</th><th>工時（hr，已扣休息）</th></tr>
+    ${D.map(d=>`<tr><td style="text-align:center">${esc(d.date)}</td><td style="text-align:center">${esc(d.arrival)}</td><td style="text-align:center">${esc(d.finish)}</td><td style="text-align:center">${esc(d.hr)}</td></tr>`).join('')}
+    <tr><th colspan="3" style="text-align:right">合計</th><td style="text-align:center"><b>${esc(sumHr(D)||'0')}</b></td></tr></table>
+   ${(rp.units||[]).map(u=>`<table style="font-size:9.5pt;margin-top:3mm"><colgroup><col style="width:16%"><col style="width:44%"><col style="width:14%"><col style="width:26%"></colgroup>
+     <tr><th>機台 ${esc(u.label)}</th><td>${esc(u.model||'')}　S/N ${esc(u.sn||'-')}</td><th>作業類型</th><td>${esc((u.acts||[]).join('、'))}</td></tr>
+     <tr><th>更換／加裝</th><td colspan="3">${(u.parts||[]).filter(p=>p.n).map(p=>`${esc(p.n)}${p.pn?'（'+esc(p.pn)+'）':''} ×${esc(p.q||'')}`).join('；')||'—'}</td></tr>
+     <tr><th>測試結果</th><td colspan="3"><b>${esc(u.test||'')}</b>${u.testNote?'　'+esc(u.testNote):''}</td></tr></table>`).join('')}
+   <div style="font-weight:700;margin:4mm 0 2mm">作業說明</div><div class="jnote" style="min-height:35mm">${esc(rp.note||'')}</div>
+   <table style="font-size:9.5pt;margin-top:4mm">${cg}
+    <tr><th>後續報價</th><td>${rp.quote==='YES'?'需要':rp.quote==='NO'?'不需要':''}</td><th>照片</th><td>${ph.length} 張${ph.length?'（附後頁）':''}</td></tr>
+    <tr><th>報告人</th><td>${esc(rp.submittedBy||rp.reportBy||'')} ${esc(rp.submittedAt||'')}</td><th>審核</th><td>${rv&&rv.result==='核准'?esc(rv.by)+' '+esc(rv.at):''}</td></tr></table></div>`;
+  for(let i=0;i<ph.length;i+=4){
+    html+=`<div class="pf pg">${head}<table style="font-size:9.5pt">${cg}<tr><th>FSN</th><td>${esc(r.fsn)}</td><th>客戶</th><td>${esc(r.cust||'')}</td></tr></table>
      <div class="pgrid-4">${ph.slice(i,i+4).map((p,k)=>`<div class="pc"><div class="pt">${i+k+1}. ${esc(p.t||'')}</div><div class="pi"><img data-img="${esc(r.fsn)}|${esc(p.file)}"></div></div>`).join('')}</div></div>`;
   }
   return html;
@@ -2841,8 +2969,8 @@ function bindChkSet(st,m,on,save,setExtra){
 }
 
 /* ================= 權限（v2.3，2026-10-20 權限設定表） ================= */
-const ROLES=[['sales','業務'],['eng','工程師'],['chief','主任（排程負責人）'],['admin','管理者'],['viewer','檢視者（總經理、客服主管）'],['guest','其他（無帳號）']];
-const ROLE_SHORT={sales:'業務',eng:'工程師',chief:'主任',admin:'管理者',viewer:'檢視者',guest:'其他'};
+const ROLES=[['sales','業務'],['eng','工程師'],['chief','主任（排程負責人）'],['admin','管理者'],['viewer','檢視者（總經理、客服主管）'],['guest','其他（無帳號）'],['rss','Repair Shop 排程']];
+const ROLE_SHORT={sales:'業務',eng:'工程師',chief:'主任',admin:'管理者',viewer:'檢視者',guest:'其他',rss:'Repair Shop 排程'};
 // [key, 頁籤, 功能, 說明, 業務, 工程師, 主任, 管理者, 檢視者, 其他]  Y=可 O=僅自己的 N=不可
 const PERM_DEF=[
  ['dash.view','總覽','查看總覽','待安排件數、本週排程、逾期、統計圖表','NNYYYN'],
@@ -2864,6 +2992,7 @@ const PERM_DEF=[
  ['rev.view','審核','查看待審核報告','','NNYYYN'],
  ['rev.approve','審核','核准結案','','NNYYNN'],
  ['rev.reject','審核','退回給工程師','','NNYYNN'],
+ ['rev.inhouse','審核','核准／退回廠內維修報告','廠內維修簡易完工報告；其他人只能看','NNNYNNN'],
  ['sig.new','開訊息單','開立訊息單','產生新 FSN','YNNNNN'],
  ['sig.editPre','開訊息單','修改訊息單（排程前）','','ONYYNN'],
  ['sig.editPost','開訊息單','修改訊息單（已排程後）','','NNYYNN'],
@@ -2891,6 +3020,8 @@ const PERM_DEF=[
  ['set.data','設定','匯入／匯出','','NNNYNN'],
  ['set.perm','設定','權限','固定只有管理者','NNNYNN']
 ];
+/* v3.9 第 7 欄「Repair Shop 排程」（Addy）：預設同主任，但不能核准／退回報告、結案後改報告、改單號、改設定 */
+PERM_DEF.forEach(d=>{if(d[4].length<7)d[4]+=(d[0].startsWith('set.')||['rev.approve','rev.reject','rep.editClosed','case.editId'].includes(d[0]))?'N':d[4][2]});
 const PV={Y:'可',O:'僅自己的',N:'不可'};
 function defPerms(){const o={};PERM_DEF.forEach(d=>{o[d[0]]={};ROLES.forEach(([r],i)=>o[d[0]][r]=d[4][i])});return o}
 function migrate6(s){
@@ -2903,14 +3034,14 @@ function P(key){
   if(key==='set.perm')return S.role==='admin'?'Y':'N';
   if(S.ro&&!RO_ALLOW.has(key))return 'N';
   if(key==='sig.new'&&S.role==='sales'){const me=(S.set.sales||[]).find(x=>x.code===myCode());if(me&&(me.sin||me.sout)&&!me.sin)return 'N'} // 只有內勤業務可以開單
-  const p=(S.set.perms||{})[key];if(!p){const d=PERM_DEF.find(x=>x[0]===key);return d?d[4][ROLES.findIndex(r=>r[0]===S.role)]||'N':'N'}
+  const p=(S.set.perms||{})[key];const dv=()=>{const d=PERM_DEF.find(x=>x[0]===key);return d?d[4][ROLES.findIndex(r=>r[0]===S.role)]||'N':'N'};if(!p||!p[S.role])return dv();
   return p[S.role]||'N';
 }
 function can(key,own){const v=P(key);return v==='Y'||(v==='O'&&!!own)}
 function canSee(key){return P(key)!=='N'}
 function myCode(){return ss.get('fsd2_sales')||''}
 function myName(){return ss.get('fsd2_me')||''}
-function isOwn(c){if(!c)return false;const r=c.r||c;if(S.role==='sales')return (r.sales||c.sales)===myCode();if(S.role==='eng'||S.role==='chief')return (r.staff||c.staff||[]).includes(myName());return false}
+function isOwn(c){if(!c)return false;const r=c.r||c;if(S.role==='sales')return (r.sales||c.sales)===myCode();if(S.role==='eng'||S.role==='chief'||S.role==='rss')return (r.staff||c.staff||[]).includes(myName());return false}
 const canEdit=()=>can('board.sched');
 function allowedStages(c){
   // 依權限可選的階段
@@ -2937,7 +3068,7 @@ function setPermBody(st){
   let last='';
   const rows=PERM_DEF.map(d=>{const g=d[1]!==last?`<tr class="chsec"><td colspan="${ROLES.length+2}"><b>${esc(d[1])}</b></td></tr>`:'';last=d[1];
     const fixed=d[0]==='set.perm';
-    return g+`<tr><td>${esc(d[2])}</td><td class="muted" style="font-size:12px">${esc(d[3])}</td>${ROLES.map(([r])=>{const v=fixed?(r==='admin'?'Y':'N'):((st.perms[d[0]]||{})[r]||'N');
+    return g+`<tr><td>${esc(d[2])}</td><td class="muted" style="font-size:12px">${esc(d[3])}</td>${ROLES.map(([r],ri)=>{const v=fixed?(r==='admin'?'Y':'N'):((st.perms[d[0]]||{})[r]||d[4][ri]||'N');
       return `<td><select data-pm="${d[0]}|${r}" class="pm pm${v}" ${fixed||r==='admin'&&d[0].startsWith('set.')?'disabled':''}>${Object.entries(PV).map(([k,l])=>`<option value="${k}" ${k===v?'selected':''}>${l}</option>`).join('')}</select></td>`}).join('')}</tr>`}).join('');
   return `<div class="muted" style="font-size:12px;margin-bottom:8px">「僅自己的」＝只對自己開的訊息單（業務）或自己被指派的案件（工程師、主任）有效。某頁籤的「查看」設為不可，該頁籤就不會出現在選單。管理者的設定權限與「權限」頁固定不可改，避免把自己鎖在外面。</div>
    <div class="tbl-wrap"><table class="eqt chkt perm"><thead><tr><th>功能</th><th>說明</th>${ROLES.map(([r,l])=>`<th style="width:96px">${esc(l)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
@@ -3042,7 +3173,7 @@ function renderSet(){
       <div><button class="btn pri" id="imGo" ${S.imWb?'':'disabled'}>開始匯入</button> <span id="imP" class="muted"></span></div></div></div>
     <div class="panel"><div class="ph"><h2>匯出</h2></div><div class="pb" style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn" id="exAll">匯出全部案件 Excel（Service 欄位格式）</button><button class="btn" id="exSet">下載 settings.json 備份</button></div></div></div>`;
-  $('#main').innerHTML=`<div class="panel"><div class="ph"><h2>設定</h2><span class="sp"></span><span class="muted">資料夾：${H.root?esc(H.root.name):'—'}｜版本 ${APPVER}</span><button class="btn sm" id="sPick">更換資料夾</button></div><div class="pb">
+  $('#main').innerHTML=`<div class="panel"><div class="ph"><h2>設定</h2><span class="sp"></span><span class="muted">資料夾：${H.root?esc(H.root.name):'—'}｜版本 ${APPVER}</span><button class="btn sm" id="sPick">更換資料夾</button><button class="btn sm" id="sRs" title="唯讀讀取 Repair Shop 週排程，排程時檢查人員衝突">Repair Shop 資料夾：${H.rs?esc(H.rs.name):'未設定'}</button></div><div class="pb">
     <div class="stabs">${okTabs.map(([k,l])=>`<button data-st="${k}" class="${tab===k?'on':''}">${l}${sharedLocked(k)?' 🔒':''}</button>`).join('')}</div>${sharedLocked(tab)?`<div style="background:#eef4ff;border:1px solid #c9dafc;border-radius:6px;padding:8px 12px;margin:0 0 10px">🔒 這一頁由<b>入口網站「共用設定」</b>統一維護，這裡只能查看。要新增或修改，請到入口網站 → 共用設定 →「${{people:'人員',cust:'客戶',pump:'機種／型號'}[SH_TAB[tab]]}」頁。${S.sharedOn.at?'（共用設定更新於 '+esc(String(S.sharedOn.at).slice(0,16).replace('T',' '))+'）':''}</div>`:''}${body}</div></div>`;
   bindSet();
   if(sharedLocked(tab))$('#main .pb').querySelectorAll('input,textarea,select,button:not([data-st])').forEach(el=>{el.disabled=true;if(el.tagName==='BUTTON')el.style.display='none'});
@@ -3052,7 +3183,7 @@ function bindSet(){
   const save=async(msg)=>{try{await writeSettings();build();toast(msg||'設定已儲存');renderSet()}catch(e){toast('儲存失敗：'+e.message)}};
   let extra=null;
   m.onclick=e=>{const t=e.target.closest('[data-st]');if(t){S.stab=t.dataset.st;renderSet();return}if(extra)extra(e)};
-  on('sPick',pickRoot);
+  on('sPick',pickRoot);on('sRs',pickRs);
   const csv=id=>$('#'+id).value.split(/[,，]/).map(s=>s.trim()).filter(Boolean);
   // 一般
   on('gSave',()=>{const fs0=+$('#gFsnStart').value;if(!(fs0>=1&&fs0<=9999)){toast('流水號起始請填 1～9999');return}st.fsnStart=Object.assign({},st.fsnStart,{[String(curYear())]:fs0});const jc=$('#gJobCats').value.split(/[,，]+/).map(x=>x.trim()).filter(Boolean);if(jc.length)st.jobCats=jc;st.jobNoReport=$('#gJobNoRep').value.split(/[,，]+/).map(x=>x.trim()).filter(Boolean);{const rr=$('#gRvReasons').value.split(/[,，]+/).map(x=>x.trim()).filter(Boolean);st.revisitReasons=rr.length?rr:RV_REASONS_DEF.slice()}const bk=$('#gBreaks').value.split(/[,，\s]+/).map(x=>x.trim().replace(/[～~–—]/g,'-')).filter(Boolean);const bad=bk.find(x=>!/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(x));if(bad){toast('休息時段格式錯誤：'+bad+'（例：12:00-13:00）');return}st.breaks=bk;st.vehicles=csv('gVeh');st.brands=csv('gBrand');st.depts=csv('gDept');st.lateDays=Math.max(0,parseInt($('#gLate').value)||0);st.lateWorkdays=$('#gLateW').checked;st.baogongUrl=$('#gBg').value.trim();st.svcMap={};$('#gSvcMap').value.split('\n').forEach(l=>{const i=l.indexOf('=');if(i>0)st.svcMap[l.slice(0,i).trim()]=l.slice(i+1).trim()});st.company={name:$('#gCo').value.trim(),addr:$('#gAddr').value.trim(),tel:$('#gTel').value.trim(),fax:$('#gFax').value.trim()};save().then(()=>loadAll())});
@@ -3182,6 +3313,7 @@ async function importOld(){
   if(cacheLoad()){build();setSync('busy','顯示暫存資料，按 ↻ 讀取最新')}
   if(S.set&&!roleValid())S.role='';
   if(FSA)H.root=await idb.get('root');
+  if(FSA){try{H.rs=await idb.get('rsroot')}catch(e){H.rs=null}}
   render();
   if(H.root){if(await hasPerm(H.root,false))await loadAll();else setSync(S.permHang?'err':'busy',S.permHang?'資料夾沒有回應，請重新選擇資料夾':'按 ↻ 允許存取資料夾')}
   if(S.set&&S.role&&!roleValid()){S.role='';ss.clear();render()}
