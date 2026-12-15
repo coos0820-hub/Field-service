@@ -304,6 +304,16 @@ dialog::backdrop{background:rgba(15,20,30,.45)}
 .ph1 input[data-ph][data-pf=v],.ph1 input[data-cv]{width:190px}
 .docin{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.docin select{width:auto}.docin input{width:170px}
 .ctrs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ctr{display:inline-flex;gap:6px;align-items:center;border:1px solid #9fd3b8;background:#eef9f3;border-radius:16px;padding:3px 6px 3px 12px;font-size:13px}
+#lbx{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(0,0,0,.86);color:#fff;overflow:hidden}
+#lbx::backdrop{background:transparent}
+#lbx .lbw{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#lbx img{max-width:84vw;max-height:74vh;object-fit:contain;border-radius:4px;background:#222}
+#lbx .lbt{position:absolute;top:14px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+#lbx .lbn{position:absolute;top:calc(50% - 28px);width:56px;height:56px;border-radius:50%;border:1px solid #fff8;background:rgba(0,0,0,.3);color:#fff;font-size:34px;cursor:pointer;line-height:1}
+#lbx .lbc{margin-top:12px;font-size:16px;text-align:center;max-width:84vw}
+#lbx .lbh{font-size:12px;opacity:.7;margin-top:6px}
+#lbx .lbx{border:1px solid #fff8;background:transparent;color:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:14px}
+.rv-prev img[data-img],.fthumb img[data-img],.pimg.lbz img{cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -356,7 +366,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <script>
 'use strict';
 /* ================= 常數 ================= */
-const APPVER='3.10.4（結案報告唯讀、待審核／結案不顯示出發列印）';
+const APPVER='3.10.5（結案案件唯讀、照片點選放大）';
 const BUSCH_LOGO='data:image/png;base64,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';
 (function(){const put=()=>{const h=document.querySelector('header h1');if(h&&!h.querySelector('.hver'))h.insertAdjacentHTML('beforeend','<small class="hver" style="opacity:.65;margin-left:6px">v'+APPVER.replace(/（.*$/,'')+'</small>')};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()})();
 /* ===== 入口網站共用設定（中繼複製到本資料夾的 _共用設定.json）：人員、客戶、機種／型號 ===== */
@@ -1060,7 +1070,7 @@ function renderBoard(){
     g+=`<div class="rh">${esc(s)}${isRsEng(s)?'<span class="rsb" title="Repair Shop 工程師">RS</span>':''}<small>${s==='未指派'?'':pdays+' 天'}</small></div>`;
     days.forEach(d=>{const dd=parseD(d);const we=dd.getDay()===0||dd.getDay()===6;
       const cs=mine.filter(c=>inRow(c,d)).sort((a,b)=>slotRank(a,d)-slotRank(b,d));
-      g+=`<div class="cell ${d===t?'today':''} ${we?'we':''}" data-d="${d}" data-s="${esc(s)}">${cs.map(c=>chipHtml(c,canEdit(),s==='未指派'?'':s,d)).join('')}${ghostChips(d,s)}${s!=='未指派'?rsGhost(d,s):''}</div>`});
+      g+=`<div class="cell ${d===t?'today':''} ${we?'we':''}" data-d="${d}" data-s="${esc(s)}">${cs.map(c=>chipHtml(c,canEdit()&&c.stage!=='結案',s==='未指派'?'':s,d)).join('')}${ghostChips(d,s)}${s!=='未指派'?rsGhost(d,s):''}</div>`});
   });
   g+='</div>';
   $('#main').innerHTML=`<div class="board">
@@ -1231,7 +1241,8 @@ function exportXlsx(L){
 function openCase(fsn,prefill){
   const c=S.byFsn[fsn];if(!c){const p=S.caseData[fsn];if(p&&p.movedTo&&S.byFsn[p.movedTo])openCase(p.movedTo,prefill);return}
   if(c.job){jobDialog(fsn);return}
-  const eng=!canEdit()||!!S.ro;const ro=['viewer','guest'].includes(S.role)||!!S.ro;const stOpts=ro?[c.stage]:allowedStages(c);
+  const closed=c.stage==='結案'&&!prefill; // v3.10.5：結案只能把階段改回待審核
+  const eng=!canEdit()||!!S.ro||closed;const ro=['viewer','guest'].includes(S.role)||!!S.ro;const stOpts=ro?[c.stage]:closed?allowedStages(c).filter(s=>s==='結案'||s==='待審核'):allowedStages(c);
   const r=Object.assign({stage:c.stage,staff:[],vehicle:'',tStart:'',tEnd:'',date:'',days:1,items:[],content:'',dept:'業務',price:'',note:'',doneDate:''},JSON.parse(JSON.stringify(c.r)));
   r.dept=r.dept||'業務';
   if(prefill){Object.assign(r,prefill);if(/^待安排/.test(r.note||''))r.note='';if(r.stage==='待安排'&&r.date)r.stage='已排程';if(!r.tStart){r.tStart='08:30';r.tEnd='17:30'}}
@@ -1247,15 +1258,15 @@ function openCase(fsn,prefill){
     <div class="w2c"><span>單據號碼</span>${esc(c.doc||'-')}${slaOf(c)?`　${slaTag(c,true)}`:''}</div><div><span>Segment</span>${esc(c.seg)}</div><div><span>距離</span>${ci&&ci.km?`單程 ${ci.km} km · ${ci.min||'?'} 分`:'—'}</div>
     <div class="w4c"><span>地址</span>${esc(c.addr)} <a href="${map}" target="_blank" rel="noopener">地圖 ↗</a></div>
    </div>
-   ${sigChgHtml(c,canEdit())}${c.r.signal?sigSummary(c.r):''}${visitsHtml(c.r)}
+   ${sigChgHtml(c,canEdit()&&!closed)}${c.r.signal?sigSummary(c.r):''}${visitsHtml(c.r)}
    <form class="form" id="cf" onsubmit="return false">
-    <label>階段<select name="stage" ${stOpts.length<2?'disabled':''}>${stOpts.map(s=>`<option ${s===r.stage?'selected':''}>${s}</option>`).join('')}</select></label>
+    <label>階段<select name="stage" ${stOpts.length<2?'disabled':''}>${stOpts.map(s=>`<option ${s===r.stage?'selected':''}>${s}</option>`).join('')}</select></label>${closed?`<div class="s3 muted" style="font-size:12px;align-self:end">🔒 已結案，內容不能修改。${stOpts.length>1?'要修改報告或內容，先把階段改回「待審核」並儲存。':''}</div>`:''}
     <div class="s4" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="font-size:13px">排程方式</b><span class="tog" id="sgMode"><button type="button" data-sgm="1" ${eng?'disabled':''}>單段</button><button type="button" data-sgm="2" ${eng?'disabled':''}>分段</button></span><span class="muted" style="font-size:12px">天數不連續、每段人員／時段／車輛不同時用「分段」</span></div>
     ${c.r.segHold&&c.stage==='已排程'?`<div class="s4 warn" style="border-color:#e0a100">⏸ 需再次施工（${esc(c.r.segHold.reason||'')}${c.r.segHold.note?'：'+esc(c.r.segHold.note):''}）後保留的排程，請確認照排。${eng?'':' <button type="button" class="btn sm" data-hold>✓ 確認照排</button>'}<span class="muted" style="font-size:12px">（按儲存也會一起確認）</span></div>`:''}
     <div class="s4" id="sgBox" style="display:none"></div>
     <label class="sg1">排程日期<input type="date" name="date" value="${esc(r.date)}" ${eng?'disabled':''}></label>
     <label class="sg1">天數（0.5＝半天）<span class="daysbox"><button type="button" class="btn sm" data-dd="-0.5" ${eng?'disabled':''}>−</button><input type="number" name="days" min="0.5" max="60" step="0.5" value="${esc(roundDays(r.days||1))}" ${eng?'disabled':''}><button type="button" class="btn sm" data-dd="0.5" ${eng?'disabled':''}>＋</button></span><span class="dayhint" id="dHint"></span></label>
-    <label>完成日<input type="date" name="doneDate" value="${esc(r.doneDate)}" ${ro?'disabled':''}></label>
+    <label>完成日<input type="date" name="doneDate" value="${esc(r.doneDate)}" ${ro||closed?'disabled':''}></label>
     <label class="s2 sg1">時間<span style="display:flex;gap:6px;align-items:center"><input type="time" name="tStart" value="${esc(r.tStart)}" ${eng?'disabled':''}>–<input type="time" name="tEnd" value="${esc(r.tEnd)}" ${eng?'disabled':''}></span></label>
     <label class="s2 sg1">快速時段<span class="tog" id="qt">${Object.keys(TIMES).map(k=>`<button type="button" data-t="${k}" class="${TIMES[k][0]===r.tStart&&TIMES[k][1]===r.tEnd?'on':''}" ${eng?'disabled':''}>${k}</button>`).join('')}</span></label>
     <label class="s4 sg1">人員（可複選）<span class="tog" id="stf">${allStaff.map(s=>`<button type="button" data-p="${esc(s)}" class="${r.staff.includes(s)?'on':''}" ${eng?'disabled':''}>${esc(s)}</button>`).join('')}</span></label>
@@ -1265,12 +1276,13 @@ function openCase(fsn,prefill){
     <label class="s4">工作內容<textarea name="content" rows="2" ${eng?'disabled':''} placeholder="例：RA100F 大保養 x2、更換聯軸器襯套">${esc(r.content)}</textarea></label>
     <label>需求單位<select name="dept" ${eng?'disabled':''}>${[...new Set([...(st.depts||[]),r.dept].filter(Boolean))].map(d=>`<option ${d===r.dept?'selected':''}>${esc(d)}</option>`).join('')}</select></label>
     <label>報價金額 (sales pricing)<input type="number" name="price" value="${esc(r.price)}" ${eng?'disabled':''}></label>
-    <label class="s2">備註／目前進度<input type="text" name="note" value="${esc(r.note)}" ${ro?'disabled':''}></label>
+    <label class="s2">備註／目前進度<input type="text" name="note" value="${esc(r.note)}" ${ro||closed?'disabled':''}></label>
    </form>
    ${can('board.log',isOwn(c))?'':'<!--'}<div class="log">${(r.log||[]).slice().reverse().map(l=>`<div>${esc(l.t.slice(0,16).replace('T',' '))} · ${esc(l.by||'')} · ${esc(l.msg)}</div>`).join('')||'尚無紀錄'}</div>${can('board.log',isOwn(c))?'':'-->'}
   </div>
-  <div class="df">${(c.r.report&&can('rep.print',isOwn(c)))||(canEditReport(c.r)&&['已排程','待審核','結案'].includes(c.stage))?`<button class="btn" data-rpt>📝 完工報告</button>`:''}${c.r.signal&&can('sig.print',isOwn(c))?'<button class="btn" data-psig>🖨 訊息單</button>':''}${can('prep.print',isOwn(c))&&!['取消','轉系統部門','待審核','結案'].includes(c.stage)?'<button class="btn" data-prep>🧾 出發列印</button>':''}${can('case.editId')?'<button class="btn" data-eid>✎ 開單日／單號</button>':''}${c.r.signal&&canEditSig(c)?'<button class="btn" data-esig>✎ 編輯訊息單</button>':''}${st.baogongUrl?'<button class="btn" data-bgo title="開啟報工系統並自動帶入這張單">報工 ↗</button>':''}${canRevisit(c)&&!(rvSent(fsn)&&rvSent(fsn).base===c.r.updatedAt)?'<button class="btn" data-revisit style="color:#8a5a00">⏸ 需再次施工</button>':''}<span style="flex:1"></span><button class="btn" data-x>${ro?'關閉':'取消'}</button>${!eng||stOpts.length>1?'<button class="btn pri" data-save>儲存</button>':''}</div>`;
+  <div class="df">${(c.r.report&&can('rep.print',isOwn(c)))||(canEditReport(c.r)&&['已排程','待審核','結案'].includes(c.stage))?`<button class="btn" data-rpt>📝 完工報告</button>`:''}${c.r.signal&&can('sig.print',isOwn(c))?'<button class="btn" data-psig>🖨 訊息單</button>':''}${can('prep.print',isOwn(c))&&!['取消','轉系統部門','待審核','結案'].includes(c.stage)?'<button class="btn" data-prep>🧾 出發列印</button>':''}${can('case.editId')&&!closed?'<button class="btn" data-eid>✎ 開單日／單號</button>':''}${c.r.signal&&canEditSig(c)&&!closed?'<button class="btn" data-esig>✎ 編輯訊息單</button>':''}${st.baogongUrl?'<button class="btn" data-bgo title="開啟報工系統並自動帶入這張單">報工 ↗</button>':''}${canRevisit(c)&&!(rvSent(fsn)&&rvSent(fsn).base===c.r.updatedAt)?'<button class="btn" data-revisit style="color:#8a5a00">⏸ 需再次施工</button>':''}<span style="flex:1"></span><button class="btn" data-x>${ro||closed?'關閉':'取消'}</button>${!eng||stOpts.length>1?`<button class="btn pri" data-save ${closed?'disabled':''}>儲存</button>`:''}</div>`;
   const F=dlg.querySelector('#cf');
+  if(closed){const sv=dlg.querySelector('[data-save]');if(sv&&F.stage)F.stage.addEventListener('change',()=>{sv.disabled=F.stage.value===c.stage})}
   let SG=(!prefill&&segsOf(c.r))?segsOf(c.r).map(g=>({date:g.date,days:roundDays(g.days||1),tStart:g.tStart||'',tEnd:g.tEnd||'',staff:(g.staff||[]).slice(),vehicle:g.vehicle||''})):null;
   const renderItems=()=>{dlg.querySelector('#items').innerHTML=r.items.map((it,i)=>`<div class="it"><input type="text" data-im="${i}" value="${esc(it.model)}" placeholder="型號" list="mdl" ${eng?'disabled':''}><input type="number" data-iq="${i}" value="${esc(it.qty)}" placeholder="數量" ${eng?'disabled':''}><button type="button" class="btn sm" data-del="${i}" ${eng?'disabled':''}>✕</button></div>`).join('')+modelList()};
   const conflicts=()=>{
@@ -1311,6 +1323,7 @@ function openCase(fsn,prefill){
     if(e.target.id==='addIt'){syncItems();r.items.push({model:'',qty:''});renderItems();return}
     const dl=e.target.closest('[data-del]');if(dl){syncItems();r.items.splice(+dl.dataset.del,1);if(!r.items.length)r.items=[{model:'',qty:''}];renderItems();return}
     if(e.target.closest('[data-save]')){
+      if(closed&&F.stage.value===c.stage)return;
       syncItems();
       if(!eng&&SG){const bad=SG.findIndex(g=>!g.date||!(+g.days>0));if(bad>=0){toast(`第 ${bad+1} 段請填日期和天數`);return}}
       const patch=eng?{stage:F.stage.value,doneDate:F.doneDate.value,note:F.note.value.trim()}:{stage:F.stage.value,date:F.date.value,days:roundDays(F.days.value),doneDate:F.doneDate.value,tStart:F.tStart.value,tEnd:F.tEnd.value,staff:r.staff,vehicle:r.vehicle,
@@ -1932,6 +1945,24 @@ function canEditReport(r){
   if(!['已排程','待審核'].includes(r.stage))return can('rep.editOthers');
   return own?can('rep.fill',true):can('rep.editOthers');
 }
+/* ---------- 照片放大（v3.10.5） ---------- */
+function lbCap(im){
+  const sl=im.closest('.pslot');if(sl){const t=(sl.querySelector('.pcap')||{}).value||'';const v=sl.querySelector('input[data-pk]'),u=v&&v.nextElementSibling;return [t,v&&v.value?'量測值 '+v.value+(u?' '+u.textContent:''):''].filter(Boolean).join('　')}
+  const pc=im.closest('.pc');if(pc){const t=pc.querySelector('.pt');return t?t.textContent.trim():''}
+  if(im.closest('.fthumb')||im.classList.contains('scan'))return '手寫報告／上傳檔';return ''}
+function lbGrp(im){const p=im.closest('.panel');const h=p&&p.querySelector('.ph h2');return h?h.textContent.trim():''}
+function lbOpen(root,cur){
+  const imgs=[...root.querySelectorAll('img[data-img]')].filter(x=>x.getAttribute('src'));let i=imgs.indexOf(cur);if(i<0)return;
+  const L=imgs.map(x=>({src:x.src,cap:lbCap(x),grp:lbGrp(x)}));
+  let d=document.getElementById('lbx');if(!d){d=document.createElement('dialog');d.id='lbx';document.body.appendChild(d)}
+  const show=()=>{const it=L[i];d.innerHTML=`<div class="lbw"><div class="lbt"><span>${esc(it.grp||'照片')}　${i+1} / ${L.length}</span><button type="button" class="lbx" data-lbx>✕ 關閉（Esc）</button></div>
+    ${L.length>1?'<button type="button" class="lbn" data-lbp style="left:24px">‹</button><button type="button" class="lbn" data-lbn style="right:24px">›</button>':''}
+    <img src="${esc(it.src)}" alt=""><div class="lbc">${esc(it.cap)}</div><div class="lbh">${L.length>1?'← → 鍵或點兩側切換上一張／下一張・':''}點背景關閉</div></div>`};
+  const go=k=>{i=(i+k+L.length)%L.length;show()};
+  d.onclick=e=>{const t=e.target;if(t.closest('[data-lbp]')){go(-1);return}if(t.closest('[data-lbn]')){go(1);return}if(t.closest('[data-lbx]')||t===d||t.classList.contains('lbw')){d.close();return}};
+  d._go=go;if(!d._kb){d._kb=1;document.addEventListener('keydown',e=>{if(!d.open||!d._go)return;if(e.key==='ArrowLeft'){e.preventDefault();d._go(-1)}else if(e.key==='ArrowRight'){e.preventDefault();d._go(1)}})}
+  show();if(!d.open)d.showModal();
+}
 function openReport(fsn){S.repFsn=fsn;S.rep=null;S.view='rep';render()}
 
 /* ---------- 編輯畫面 ---------- */
@@ -1985,7 +2016,7 @@ function renderRep(){
    </div></div>`;
   hydrateImgs($('#main'));
   if(!isSR(rp)){if(edit&&phUp)ensureInbox(r.fsn).then(()=>loadInbox(r,rp,true));else loadInbox(r,rp,false)}
-  const m=$('#main');
+  const m=$('#main');if(!phUp)m.querySelectorAll('.pimg').forEach(x=>x.classList.add('lbz'));
   const dirty=()=>{if(!edit)return;$('#repSt').textContent='編輯中…';clearTimeout(repTimer);repTimer=setTimeout(()=>saveRepDraft(true),2500)};
   m.oninput=e=>{
     const p=e.target.dataset.p;if(!p)return;
@@ -2002,6 +2033,7 @@ function renderRep(){
     if(t.id==='rpPrint'){printReport(r,rp);return}
     if(t.id==='rpRet'){pickRet().then(ok=>{if(ok){S.rep=null;renderRep()}});return}
     if(t.id==='rpPrep'){if(edit)saveRepDraft(true);prepDialog(r.fsn);return}
+    const lim=t.closest('img[data-img]');if(lim&&!(phUp&&lim.closest('.pimg'))){e.preventDefault();lbOpen(m,lim);return}
     const fo=t.closest('[data-fopen]');if(fo){e.preventDefault();openStored(r.fsn,fo.dataset.fopen);return}
     if(!edit)return;
     const fu=t.closest('[data-fup]');if(fu&&phUp){S.fupSlot=fu.dataset.fup.split('|');$('#fChk').click();return}
@@ -2145,6 +2177,7 @@ async function reviewDialog(fsn){
    <div class="df"><button class="btn" data-pr>🖨 列印 PDF</button>${canEditReport(r)?'<button class="btn" data-ed>✎ 修改報告</button>':''}<span style="flex:1"></span>${canBack?'<button class="btn dng" data-back>退回</button>':''}${canOk?'<button class="btn pri" data-ok>✓ 核准結案</button>':''}${ih&&!canOk?'<span class="muted" style="font-size:12px">廠內維修報告由管理者審核，這裡只能查看</span>':''}</div>`;
   dlg.style.width='min(1000px,98vw)';
   dlg.onclick=async e=>{
+    const lim=e.target.closest('.rv-prev img[data-img]');if(lim){lbOpen(dlg.querySelector('.rv-prev'),lim);return}
     if(e.target.closest('[data-x]')){dlg.close();dlg.style.width='';return}
     if(e.target.closest('[data-pr]')){printReport(r,rp);return}
     if(e.target.closest('[data-ed]')){dlg.close();dlg.style.width='';S.prevView='rev';openReport(fsn);return}
@@ -2492,7 +2525,7 @@ async function allocJob(){
 }
 function jobDialog(fsn){
   const r=fsn?S.caseData[fsn]:null,c=fsn?S.byFsn[fsn]:null;if(fsn&&!r)return;
-  const ed=can('job.edit')&&!S.ro&&(!r||r.stage!=='取消');const dis=ed?'':'disabled';const st=S.set;
+  const ed=can('job.edit')&&!S.ro&&(!r||(r.stage!=='取消'&&r.stage!=='結案'));const dis=ed?'':'disabled';const st=S.set;
   const j=r?r.job||{}:{cat:jobCats()[0],subject:'',note:''};
   const v=r?{date:r.date||'',days:roundDays(r.days||1),tStart:r.tStart||TIMES['全天'][0],tEnd:r.tEnd||TIMES['全天'][1],staff:(r.staff||[]).slice(),vehicle:r.vehicle||'',cust:r.cust||'',addr:r.addr||''}
     :{date:today(),days:1,tStart:TIMES['全天'][0],tEnd:TIMES['全天'][1],staff:[],vehicle:'',cust:'',addr:''};
